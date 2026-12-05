@@ -1,0 +1,6 @@
+{
+  "name": "DignityMeds Countertop HMI",
+  "description": "Anti-paternalistic embedded touchscreen medication management station for independent seniors aging in place.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

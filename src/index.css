@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #192321;
+    background-color: #f2f0e8;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes ringPulseBlue {
+  0%,
+  100% {
+    opacity: 0.55;
+    box-shadow: 0 0 12px 1px rgba(37, 99, 235, 0.25);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 22px 4px rgba(37, 99, 235, 0.45);
+  }
+}
+
+.chassis-ring-pulse-blue {
+  animation: ringPulseBlue 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chassis-ring-pulse-blue {
+    animation: none;
+  }
+}
