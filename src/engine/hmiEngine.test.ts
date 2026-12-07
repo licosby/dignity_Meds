@@ -34,19 +34,27 @@ import {
   resolveOpticalMismatch,
   savePatientLoginSetup,
   sendPcpRenewalMessage,
+  MOTOR_ACTUATOR_TOAST_MESSAGE,
+  OPTICAL_INSPECTION_VERIFIED_MESSAGE,
+  TRAY_STAGING_PRESENT_STATUS,
+  setAppLanguage,
   setElderCaregiverProtection,
   setStationConnectivityMode,
   setUploadsStopped,
+  simulateDownwardOpticalInspection,
+  simulateHopperCarouselDrop,
   snoozeNudge,
   startScheduledDispense,
   startTimePeriodDispense,
   submitCaregiverPin,
   summarizeMedicationHistory,
   switchRefillMode,
+  toggleOfflineEdgeMode,
   unlockPatientSetupGuard,
   verifyCaregiverPin,
   verifyRfidCartridge,
 } from './hmiEngine';
+import { getLocalizedCopy } from './i18n';
 import { COMMON_MEDICATION_PAIRINGS, searchCompendiumCatalog } from './drugCatalog';
 
 test('scheduled dispense senses empty tray after lift, then confirms taken via "Hey, I took those", decrements stock to 5, and emits low-supply caregiver push notification', () => {
@@ -588,6 +596,77 @@ test('patient setup supports login config, MyChart digital import, manual upload
   assert.equal(state.patientSetup.connectivityMode, 'PORTAL_CONNECTED');
   assert.equal(state.patientSetup.portalConnected, true);
 });
+
+test('IoT hardware telemetry simulator handles hopper rotation drop, downward optical inspection, and offline edge mode with zero medication lockout', () => {
+  let state = createInitialHmiState();
+  assert.equal(state.hardwareTelemetry.offlineEdgeMode, false);
+  assert.equal(state.hardwareTelemetry.networkStatusLabel, 'Online (Synced with MyChart)');
+
+  // 1. Toggle Network Outage (Offline Edge Mode)
+  state = toggleOfflineEdgeMode(state);
+  assert.equal(state.hardwareTelemetry.offlineEdgeMode, true);
+  assert.equal(state.hardwareTelemetry.networkStatusLabel, 'Offline (Local Edge Database)');
+
+  // Verify dosing schedules remain 100% functional while offline (zero medication lockout)
+  let offlineDoseState = startTimePeriodDispense(state, 480);
+  offlineDoseState = completeScheduledDispense(offlineDoseState);
+  offlineDoseState = liftCupFromTray(offlineDoseState);
+  offlineDoseState = confirmMedicationsTaken(offlineDoseState);
+  assert.equal(
+    offlineDoseState.scheduledMeds.find((m) => m.id === 'lisinopril-10')!.status,
+    'TAKEN'
+  );
+
+  // 2. Simulate Hopper Carousel Rotation & Drop
+  state = simulateHopperCarouselDrop(state);
+  assert.equal(state.hardware.tray_weight_sensor, 'CUP_PRESENT');
+  assert.equal(state.hardware.chassis_light_ring, 'SOLID_GREEN');
+  assert.equal(state.hardwareTelemetry.trayStatusOverride, TRAY_STAGING_PRESENT_STATUS);
+  assert.equal(state.hardwareTelemetry.lastMotorEventMessage, MOTOR_ACTUATOR_TOAST_MESSAGE);
+  assert.equal(state.hardwareTelemetry.carouselDropsCount, 1);
+
+  // 3. Simulate Downward Optical Inspection
+  state = simulateDownwardOpticalInspection(state);
+  assert.equal(state.hardware.optical_sensor, 'DOSE_VERIFIED');
+  assert.equal(
+    state.hardwareTelemetry.lastOpticalInspectionMessage,
+    OPTICAL_INSPECTION_VERIFIED_MESSAGE
+  );
+  assert.equal(state.hardwareTelemetry.opticalInspectionsCount, 1);
+
+  // 4. Toggle back Online
+  state = toggleOfflineEdgeMode(state);
+  assert.equal(state.hardwareTelemetry.offlineEdgeMode, false);
+  assert.equal(state.hardwareTelemetry.networkStatusLabel, 'Online (Synced with MyChart)');
+});
+
+test('multilingual localization switches cleanly between EN, ES, and ZH across greetings, shields, timeline buckets, and PRN copy', () => {
+  let state = createInitialHmiState();
+  assert.equal(state.language, 'EN');
+
+  const en = getLocalizedCopy('EN');
+  assert.equal(en.greeting('Eleanor'), 'Good Morning, Eleanor');
+  assert.equal(en.privacyShieldOnline, 'Local Edge Mode · 100% On-Device Privacy');
+  assert.equal(en.timelineBuckets.MORNING.ctaLabel, 'DISPENSE 8:00 AM MEDICATION CUP');
+
+  state = setAppLanguage(state, 'ES');
+  assert.equal(state.language, 'ES');
+  const es = getLocalizedCopy(state.language);
+  assert.equal(es.greeting('Eleanor'), 'Buenos Días, Eleanor');
+  assert.equal(es.privacyShieldOnline, 'Modo Local Seguro · 100% Privacidad en el Dispositivo');
+  assert.equal(es.timelineBuckets.MORNING.ctaLabel, 'DISPENSAR VASO DE MEDICACIÓN 8:00 AM');
+  assert.equal(es.dosing.prnQuickCardTitle, 'Alivio Según Necesidad: Ibuprofeno 200mg');
+
+  state = setAppLanguage(state, 'ZH');
+  assert.equal(state.language, 'ZH');
+  const zh = getLocalizedCopy(state.language);
+  assert.equal(zh.greeting('Eleanor'), '早上好，Eleanor');
+  assert.equal(zh.privacyShieldOnline, '本地邊緣模式 · 100% 本地隱私保障');
+  assert.equal(zh.timelineBuckets.MORNING.ctaLabel, '出藥 8:00 AM 藥杯');
+  assert.equal(zh.dosing.prnQuickCardTitle, '按需止痛 (PRN)：布洛芬 200mg');
+});
+
+
 
 
 

@@ -1,3 +1,4 @@
+import type { AppLanguage } from './i18n';
 import {
   ActiveScreen,
   CaregiverNotificationPayload,
@@ -443,6 +444,7 @@ export function createInitialHmiState(): HmiState {
       { id: 'breathing', label: 'Calm 4-4-6 Breathing Pause', active: false },
     ],
     simulateNextOpticalMismatch: false,
+    language: 'EN',
     patientSetup: {
       loginConfigured: true,
       loginUsername: 'eleanor.vance@home.local',
@@ -486,6 +488,17 @@ export function createInitialHmiState(): HmiState {
           uploadedBy: 'Clara Vance (Caregiver)',
         },
       ],
+    },
+    hardwareTelemetry: {
+      trayStatusOverride: null,
+      offlineEdgeMode: false,
+      networkStatusLabel: 'Online (Synced with MyChart)',
+      lastMotorEventMessage: null,
+      lastMotorEventTimestamp: null,
+      lastOpticalInspectionMessage: null,
+      lastOpticalInspectionTimestamp: null,
+      carouselDropsCount: 0,
+      opticalInspectionsCount: 0,
     },
     refillSession: {
       pinAuthorized: false,
@@ -746,6 +759,10 @@ export function liftCupFromTray(state: HmiState): HmiState {
       optical_sensor: 'IDLE',
       tray_weight_sensor: 'EMPTY',
       chassis_light_ring: 'SOLID_GREEN',
+    },
+    hardwareTelemetry: {
+      ...state.hardwareTelemetry,
+      trayStatusOverride: null,
     },
   };
 }
@@ -2474,6 +2491,86 @@ export function removeMedicalRecord(state: HmiState, recordId: string): HmiState
     },
   };
 }
+
+// ---------------------------------------------------------------------------
+// IoT Hardware & Sensor Telemetry Simulator Engine (Portfolio Demo Controls)
+// ---------------------------------------------------------------------------
+
+export const MOTOR_ACTUATOR_TOAST_MESSAGE =
+  '⚙️ Motor Actuator: Rotating 28-dose carousel... Solenoid released 1 unit down the delivery chute.';
+export const TRAY_STAGING_PRESENT_STATUS = 'Pill Cup Present in Staging Dish';
+export const OPTICAL_INSPECTION_VERIFIED_MESSAGE =
+  '📷 Optical Sensor: Active (RAM Only) — Verified: Lisinopril 10mg (1 tablet). Pill count matched.';
+
+export function simulateHopperCarouselDrop(state: HmiState): HmiState {
+  const nowLabel = formatMinutesToTime(state.stationMinutes);
+  const targetMed =
+    state.scheduledMeds.find((m) => m.id === 'lisinopril-10') ?? state.scheduledMeds[0];
+
+  const nextCupIds =
+    state.cupMedIds.length > 0 ? state.cupMedIds : targetMed ? [targetMed.id] : [];
+
+  return {
+    ...state,
+    cupMedId: state.cupMedId ?? targetMed?.id ?? null,
+    cupMedIds: nextCupIds,
+    cupMedType: state.cupMedType ?? 'SCHEDULED',
+    hardware: {
+      ...state.hardware,
+      carousel_lock: 'LOCKED',
+      tray_weight_sensor: 'CUP_PRESENT',
+      chassis_light_ring: 'SOLID_GREEN',
+    },
+    hardwareTelemetry: {
+      ...state.hardwareTelemetry,
+      trayStatusOverride: TRAY_STAGING_PRESENT_STATUS,
+      lastMotorEventMessage: MOTOR_ACTUATOR_TOAST_MESSAGE,
+      lastMotorEventTimestamp: nowLabel,
+      carouselDropsCount: state.hardwareTelemetry.carouselDropsCount + 1,
+    },
+  };
+}
+
+export function simulateDownwardOpticalInspection(state: HmiState): HmiState {
+  const nowLabel = formatMinutesToTime(state.stationMinutes);
+  return {
+    ...state,
+    hardware: {
+      ...state.hardware,
+      optical_sensor: 'DOSE_VERIFIED',
+      chassis_light_ring: 'SOLID_GREEN',
+    },
+    hardwareTelemetry: {
+      ...state.hardwareTelemetry,
+      lastOpticalInspectionMessage: OPTICAL_INSPECTION_VERIFIED_MESSAGE,
+      lastOpticalInspectionTimestamp: nowLabel,
+      opticalInspectionsCount: state.hardwareTelemetry.opticalInspectionsCount + 1,
+    },
+  };
+}
+
+export function toggleOfflineEdgeMode(state: HmiState): HmiState {
+  const nextOffline = !state.hardwareTelemetry.offlineEdgeMode;
+  return {
+    ...state,
+    hardwareTelemetry: {
+      ...state.hardwareTelemetry,
+      offlineEdgeMode: nextOffline,
+      networkStatusLabel: nextOffline
+        ? 'Offline (Local Edge Database)'
+        : 'Online (Synced with MyChart)',
+    },
+  };
+}
+
+export function setAppLanguage(state: HmiState, language: AppLanguage): HmiState {
+  return {
+    ...state,
+    language,
+  };
+}
+
+
 
 
 

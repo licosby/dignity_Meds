@@ -6,12 +6,12 @@ import {
 import {
   REFILL_REMINDER_THRESHOLD,
   formatMinutesToTime,
-  getGreetingForTime,
   getMedicationsNeedingRefill,
   getMonthlySupplyChartData,
   getNextScheduledCupGroup,
   getTimePeriodGroups,
 } from '../engine/hmiEngine';
+import { getLocalizedCopy } from '../engine/i18n';
 import { HmiState } from '../engine/types';
 import { MedicationTypeAvatar } from './MedicationTypeAvatar';
 import { NextCupScheduleStrip } from './NextCupScheduleStrip';
@@ -34,7 +34,8 @@ export function HomeDashboardView({
   onGoToPrn,
   onOpenRefillPage,
 }: HomeDashboardViewProps) {
-  const greeting = getGreetingForTime(state.stationMinutes, state.patientFirstName);
+  const copy = getLocalizedCopy(state.language);
+  const greeting = copy.greeting(state.patientFirstName);
   const currentTime = formatMinutesToTime(state.stationMinutes);
   const supplyBars = getMonthlySupplyChartData(state);
   const medsNeedingRefill = getMedicationsNeedingRefill(state);

@@ -38,10 +38,22 @@ export function StationDock({
           ? 'Tray Ring: Warm Amber (Attention Needed)'
           : 'Tray Ring: Soft Off';
 
+  const trayStatusText = state.hardwareTelemetry.trayStatusOverride
+    ? state.hardwareTelemetry.trayStatusOverride
+    : cupPresent
+      ? cupCount > 1
+        ? `Cup Present (${cupCount} Meds)`
+        : 'Cup Present'
+      : awaitingConfirm
+        ? 'Empty (Confirm Taken)'
+        : tray_weight_sensor === 'CUP_REMOVED'
+          ? 'Cup Lifted'
+          : 'Empty';
+
   return (
     <footer
       aria-label="Physical station tray and light ring status"
-      className="px-6 lg:px-8 h-12 bg-[#EAE7DE] border-t border-[#D9D5CA] flex items-center justify-between gap-4 shrink-0"
+      className="pl-6 lg:pl-8 pr-[210px] h-12 bg-[#EAE7DE] border-t border-[#D9D5CA] flex items-center justify-between gap-4 shrink-0"
     >
       {/* Physical Ambient Chassis Light Ring Strip */}
       <div className="flex items-center gap-3.5 min-w-0">
@@ -54,17 +66,9 @@ export function StationDock({
           <span aria-hidden="true" className="mx-2 text-[#9A9589]">
             ·
           </span>
-          <span>
+          <span data-testid="station-tray-status">
             Tray:{' '}
-            {cupPresent
-              ? cupCount > 1
-                ? `Cup Present (${cupCount} Meds)`
-                : 'Cup Present'
-              : awaitingConfirm
-                ? 'Empty (Confirm Taken)'
-                : tray_weight_sensor === 'CUP_REMOVED'
-                  ? 'Cup Lifted'
-                  : 'Empty'}
+            <strong className="font-semibold text-[#192321]">{trayStatusText}</strong>
           </span>
           {optical_sensor === 'INSPECTING_WELL' && (
             <>
@@ -77,13 +81,13 @@ export function StationDock({
         </div>
       </div>
 
-      {/* Physical Cup Lift / Confirm Taken Quick Controls (Hardware & JSON button removed) */}
-      <div className="flex items-center gap-3 shrink-0">
+      {/* Physical Cup Lift / Confirm Taken Quick Controls */}
+      <div className="flex items-center gap-3 shrink-0 pr-2">
         {cupPresent && (
           <button
             type="button"
             onClick={onLiftCup}
-            className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+            className="min-h-[36px] inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <CupSoda className="w-4 h-4" aria-hidden="true" />
             {cupCount > 1 ? `Lift Cup (${cupCount} Meds)` : 'Lift Cup from Tray'}
@@ -94,17 +98,11 @@ export function StationDock({
           <button
             type="button"
             onClick={onConfirmTaken}
-            className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+            className="min-h-[36px] inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-xs font-semibold transition-colors whitespace-nowrap"
           >
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             {awaitingCount > 1 ? `Hey, I took those (${awaitingCount})` : 'Hey, I took those'}
           </button>
-        )}
-
-        {!cupPresent && !awaitingConfirm && (
-          <span className="text-xs font-medium text-[#52605C] whitespace-nowrap">
-            Private Local Countertop Station
-          </span>
         )}
       </div>
     </footer>

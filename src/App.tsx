@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { WifiOff } from 'lucide-react';
 import { DosingView } from './components/DosingView';
+import { HardwareSimulatorDrawer } from './components/HardwareSimulatorDrawer';
 import { HomeDashboardView } from './components/HomeDashboardView';
 import { InventoryEhrView } from './components/InventoryEhrView';
 import { PatientSetupView } from './components/PatientSetupView';
+import { PrnCareCoachModal } from './components/PrnCareCoachModal';
 import { PrnView } from './components/PrnView';
 import { RefillModal } from './components/RefillModal';
 import { ScheduleView } from './components/ScheduleView';
@@ -34,28 +37,42 @@ import {
   savePatientLoginSetup,
   sendPcpRenewalMessage,
   setActiveScreen,
+  setAppLanguage,
   setElderCaregiverProtection,
   setScheduleMode,
   setStationConnectivityMode,
   setUploadsStopped,
+  simulateDownwardOpticalInspection,
+  simulateHopperCarouselDrop,
   startTimePeriodDispense,
   submitCaregiverPin,
   switchRefillMode,
   toggleComfortReminder,
+  toggleOfflineEdgeMode,
   unlockPatientSetupGuard,
   updateManualSchedule,
   verifyRfidCartridge,
 } from './engine/hmiEngine';
+import { getLocalizedCopy } from './engine/i18n';
 import { HmiState } from './engine/types';
 
 export default function App() {
   const [state, setState] = useState<HmiState>(() => createInitialHmiState());
+  const [simulatorOpen, setSimulatorOpen] = useState(false);
+  const [motorToastVisible, setMotorToastVisible] = useState(false);
+  const [opticalOverlayVisible, setOpticalOverlayVisible] = useState(false);
+  const [careCoachOpen, setCareCoachOpen] = useState(false);
+
   const dispenseTimerRef = useRef<number | null>(null);
+  const motorToastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
       if (dispenseTimerRef.current !== null) {
         window.clearTimeout(dispenseTimerRef.current);
+      }
+      if (motorToastTimerRef.current !== null) {
+        window.clearTimeout(motorToastTimerRef.current);
       }
     };
   }, []);
@@ -81,15 +98,66 @@ export default function App() {
     }, 650);
   };
 
+  const handleSimulateCarouselDrop = () => {
+    setState((prev) => simulateHopperCarouselDrop(prev));
+    setMotorToastVisible(true);
+    if (motorToastTimerRef.current !== null) {
+      window.clearTimeout(motorToastTimerRef.current);
+    }
+    motorToastTimerRef.current = window.setTimeout(() => {
+      setMotorToastVisible(false);
+      motorToastTimerRef.current = null;
+    }, 5200);
+  };
+
+  const handleSimulateOpticalInspection = () => {
+    setState((prev) => simulateDownwardOpticalInspection(prev));
+    setOpticalOverlayVisible(true);
+  };
+
+  const handleToggleOfflineEdge = () => {
+    setState((prev) => toggleOfflineEdgeMode(prev));
+  };
+
+  const copy = getLocalizedCopy(state.language);
+  const ibuprofenMed =
+    state.prnMeds.find((m) => m.id === 'ibuprofen-200') ?? state.prnMeds[0];
+  const activeCareCoachMed =
+    state.activeScreen === 'PRN_VIEW'
+      ? state.prnMeds.find((m) => m.id === state.selectedPrnMedId) ?? ibuprofenMed
+      : ibuprofenMed;
+  const heatingPadActive =
+    state.comfortReminders.find((r) => r.id === 'heating-pad')?.active ?? false;
+  const hydrationActive =
+    state.comfortReminders.find((r) => r.id === 'warm-water')?.active ?? false;
+
   return (
     <div className="h-dvh w-screen overflow-hidden bg-[#ECEAE2] flex items-center justify-center p-0 2xl:p-4">
       {/* Fixed 10.1-inch Landscape Countertop Tablet Display Shell (1280×800 zero-scroll canvas) */}
-      <div className="w-full max-w-[1280px] h-full max-h-[800px] bg-[#F6F5F0] 2xl:rounded-[28px] 2xl:border 2xl:border-[#D5D1C5] 2xl:shadow-[0_18px_50px_-24px_rgba(25,35,33,0.22)] flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-[1280px] h-full max-h-[800px] bg-[#F6F5F0] 2xl:rounded-[28px] 2xl:border 2xl:border-[#D5D1C5] 2xl:shadow-[0_18px_50px_-24px_rgba(25,35,33,0.22)] flex flex-col overflow-hidden">
         <TopBar
           activeScreen={state.activeScreen}
+          language={state.language}
+          offlineEdgeMode={state.hardwareTelemetry.offlineEdgeMode}
           onNavigate={(screen) => setState((prev) => setActiveScreen(prev, screen))}
           onOpenRefillHatch={() => setState((prev) => openRefillModal(prev))}
+          onSelectLanguage={(lang) => setState((prev) => setAppLanguage(prev, lang))}
         />
+
+        {/* Network Outage / Offline Edge Mode Banner (100% Local Zero-Lockout Assurance) */}
+        {state.hardwareTelemetry.offlineEdgeMode && (
+          <div
+            role="status"
+            aria-live="polite"
+            data-testid="offline-edge-banner"
+            className="shrink-0 bg-[#161B22] border-b border-[#D29922] px-5 py-2 flex items-center justify-center gap-2.5 text-[#F0F6FC]"
+          >
+            <WifiOff className="w-4 h-4 text-[#D29922] shrink-0" aria-hidden="true" />
+            <p className="text-xs sm:text-sm font-semibold text-[#F0F6FC] truncate">
+              {copy.offlineBannerText}
+            </p>
+          </div>
+        )}
 
         <main className="flex-1 min-h-0 overflow-hidden">
           {state.activeScreen === 'HOME_DASHBOARD' ? (
@@ -154,6 +222,7 @@ export default function App() {
               onToggleComfortReminder={(reminderId) =>
                 setState((prev) => toggleComfortReminder(prev, reminderId))
               }
+              onOpenCareCoach={() => setCareCoachOpen(true)}
             />
           ) : state.activeScreen === 'INVENTORY_EHR_VIEW' ? (
             <InventoryEhrView
@@ -248,6 +317,7 @@ export default function App() {
               onOpenInventory={() =>
                 setState((prev) => setActiveScreen(prev, 'INVENTORY_EHR_VIEW'))
               }
+              onOpenCareCoach={() => setCareCoachOpen(true)}
             />
           )}
         </main>
@@ -257,6 +327,39 @@ export default function App() {
           onLiftCup={() => setState((prev) => liftCupFromTray(prev))}
           onConfirmTaken={() => setState((prev) => confirmMedicationsTaken(prev))}
         />
+
+        {/* Floating Hardware Telemetry / Portfolio Demo Simulator Drawer */}
+        <HardwareSimulatorDrawer
+          state={state}
+          isOpen={simulatorOpen}
+          motorToastVisible={motorToastVisible}
+          opticalOverlayVisible={opticalOverlayVisible}
+          onToggleOpen={() => setSimulatorOpen((prev) => !prev)}
+          onClose={() => setSimulatorOpen(false)}
+          onSimulateHopperDrop={handleSimulateCarouselDrop}
+          onSimulateOpticalInspection={handleSimulateOpticalInspection}
+          onToggleOfflineEdgeMode={handleToggleOfflineEdge}
+          onDismissMotorToast={() => setMotorToastVisible(false)}
+          onDismissOpticalOverlay={() => setOpticalOverlayVisible(false)}
+        />
+
+        {/* Interactive PRN Care Coach Modal */}
+        {careCoachOpen && (
+          <PrnCareCoachModal
+            med={activeCareCoachMed}
+            stationMinutes={state.stationMinutes}
+            language={state.language}
+            heatingPadActive={heatingPadActive}
+            hydrationActive={hydrationActive}
+            onActivateHeatingPadTimer={() =>
+              setState((prev) => toggleComfortReminder(prev, 'heating-pad'))
+            }
+            onToggleHydration={() =>
+              setState((prev) => toggleComfortReminder(prev, 'warm-water'))
+            }
+            onClose={() => setCareCoachOpen(false)}
+          />
+        )}
       </div>
 
       {/* Tri-Modal Refill Hatch Dialog */}

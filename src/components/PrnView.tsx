@@ -1,5 +1,6 @@
-import { CheckCircle2, CupSoda, HeartHandshake, Lock, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, CupSoda, HeartHandshake, Info, Lock, ShieldCheck } from 'lucide-react';
 import { evaluatePrnLockout, formatMinutesToTime } from '../engine/hmiEngine';
+import { getLocalizedCopy } from '../engine/i18n';
 import { getMedicationVisualIdentity } from '../engine/medicationVisuals';
 import { HmiState } from '../engine/types';
 import { MedicationTypeAvatar } from './MedicationTypeAvatar';
@@ -11,6 +12,7 @@ interface PrnViewProps {
   onLiftCup: () => void;
   onConfirmTaken: () => void;
   onToggleComfortReminder: (reminderId: string) => void;
+  onOpenCareCoach: () => void;
 }
 
 export function PrnView({
@@ -20,7 +22,9 @@ export function PrnView({
   onLiftCup,
   onConfirmTaken,
   onToggleComfortReminder,
+  onOpenCareCoach,
 }: PrnViewProps) {
+  const copy = getLocalizedCopy(state.language);
   const selectedPrn =
     state.prnMeds.find((m) => m.id === state.selectedPrnMedId) ?? state.prnMeds[0];
   const selectedVisual = getMedicationVisualIdentity({
@@ -146,8 +150,14 @@ export function PrnView({
                   {selectedPrn.intervalHours} hours
                 </p>
                 <h2 className="font-display text-2xl lg:text-3xl font-semibold text-[#192321] mt-0.5 leading-tight">
-                  {selectedPrn.name}{' '}
-                  <span className="text-[#1B6B58] font-medium">{selectedPrn.dose}</span>
+                  {selectedPrn.id === 'ibuprofen-200' ? (
+                    copy.dosing.prnQuickCardTitle
+                  ) : (
+                    <>
+                      {selectedPrn.name}{' '}
+                      <span className="text-[#1B6B58] font-medium">{selectedPrn.dose}</span>
+                    </>
+                  )}
                 </h2>
                 <p className="text-sm text-[#52605C] mt-0.5">
                   Last taken:{' '}
@@ -159,10 +169,16 @@ export function PrnView({
 
             <div className="shrink-0">
               {evaluation.isLocked ? (
-                <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#92400E]">
+                <button
+                  type="button"
+                  data-testid="prn-hopper-locked-badge"
+                  onClick={onOpenCareCoach}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FDF9F0] hover:bg-[#FAEFD6] border border-[#D29922] text-sm font-semibold text-[#92400E] transition-colors cursor-pointer"
+                >
                   <Lock className="w-4 h-4" aria-hidden="true" />
                   <span>Hopper Locked</span>
-                </div>
+                  <Info className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
+                </button>
               ) : (
                 <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B6B58]">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
@@ -174,25 +190,34 @@ export function PrnView({
 
           {/* Safety Guard Cooldown Notice OR Available Notice */}
           {evaluation.isLocked ? (
-            <div
-              role="status"
-              className="rounded-xl bg-[#FDF9F0] border border-[#E8CFA0] p-4 flex items-center justify-between gap-4"
+            <button
+              type="button"
+              data-testid="prn-interval-guard-banner"
+              onClick={onOpenCareCoach}
+              className="w-full text-left rounded-xl bg-[#FDF9F0] hover:bg-[#FAF1DB] border border-[#E8CFA0] p-4 flex items-center justify-between gap-4 transition-colors cursor-pointer"
             >
               <div>
-                <h3 className="text-xs font-semibold text-[#92400E]">
-                  Dosing Interval Protection
+                <h3 className="text-xs font-semibold text-[#92400E] flex items-center gap-1.5">
+                  <span>Dosing Interval Protection</span>
+                  <span className="underline underline-offset-2 font-medium">
+                    · {copy.dosing.prnQuickCardHint}
+                  </span>
                 </h3>
                 <p className="text-base leading-relaxed text-[#5C3A16] mt-1">
-                  {evaluation.explanation}
+                  {selectedPrn.id === 'ibuprofen-200'
+                    ? copy.careCoach.ibuprofenReason
+                    : evaluation.explanation}
                 </p>
               </div>
               <div className="text-right shrink-0 pl-4 border-l border-[#E8CFA0]">
                 <span className="text-xs font-medium text-[#78350F] block">Next Safe Dose</span>
-                <span className="font-mono text-2xl font-semibold text-[#92400E] tabular-nums">
-                  {evaluation.cooldownLabel}
+                <span className="font-mono text-lg font-semibold text-[#92400E] tabular-nums whitespace-nowrap">
+                  {selectedPrn.id === 'ibuprofen-200'
+                    ? copy.dosing.prnQuickCardCountdown
+                    : evaluation.cooldownLabel}
                 </span>
               </div>
-            </div>
+            </button>
           ) : (
             <div className="rounded-xl bg-[#F3F8F6] border border-[#CFE3DB] p-4">
               <p className="text-base leading-relaxed text-[#1E3B33]">
@@ -234,25 +259,32 @@ export function PrnView({
                 Hey, I took those
               </button>
             </div>
+          ) : evaluation.isLocked ? (
+            <button
+              type="button"
+              data-testid="prn-request-locked-btn"
+              onClick={onOpenCareCoach}
+              className="w-full min-h-[66px] px-6 py-4 rounded-xl bg-[#161B22] hover:bg-[#21262D] border-2 border-[#D29922] text-[#F0F6FC] text-lg font-semibold inline-flex items-center justify-center gap-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D29922]"
+            >
+              <Lock className="w-5 h-5 text-[#D29922] shrink-0" aria-hidden="true" />
+              <span>
+                Request PRN Dose — {selectedPrn.name} {selectedPrn.dose} (Safe Guard Active · Tap
+                for Care Coach)
+              </span>
+            </button>
           ) : (
             <button
               type="button"
+              data-testid="prn-dispense-btn"
               disabled={
-                evaluation.isLocked ||
                 isAnotherCupInTray ||
                 isAnotherAwaitingConfirm ||
                 selectedPrn.dosesLeft === 0
               }
               onClick={() => onDispensePrn(selectedPrn.id)}
-              className={`w-full min-h-[66px] px-6 py-4 rounded-xl text-white text-xl font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B6B58] ${
-                evaluation.isLocked
-                  ? 'bg-[#192321] opacity-40 cursor-not-allowed'
-                  : 'bg-[#1B6B58] hover:bg-[#155747] active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed'
-              }`}
+              className="w-full min-h-[66px] px-6 py-4 rounded-xl text-white text-xl font-semibold transition-all bg-[#1B6B58] hover:bg-[#155747] active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B6B58]"
             >
-              {evaluation.isLocked
-                ? `Dispense ${selectedPrn.name} ${selectedPrn.dose} (Available in ${evaluation.cooldownLabel})`
-                : `Dispense ${selectedPrn.name} ${selectedPrn.dose} Now`}
+              Dispense {selectedPrn.name} {selectedPrn.dose} Now
             </button>
           )}
 

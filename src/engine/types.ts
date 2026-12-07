@@ -1,3 +1,5 @@
+import type { AppLanguage } from './i18n';
+
 export type ActiveScreen =
   | 'HOME_DASHBOARD'
   | 'DOSING_VIEW'
@@ -212,7 +214,9 @@ export interface HmiState {
   caregiverNotifications: CaregiverNotificationPayload[];
   comfortReminders: ComfortReminder[];
   simulateNextOpticalMismatch: boolean;
+  language: AppLanguage;
   patientSetup: PatientSetupState;
+  hardwareTelemetry: HardwareTelemetryState;
   refillSession: {
     pinAuthorized: boolean;
     pinError: string | null;
@@ -272,6 +276,18 @@ export interface PatientSetupState {
     unlockedAt: string;
   } | null;
   medicalRecords: PatientMedicalRecord[];
+}
+
+export interface HardwareTelemetryState {
+  trayStatusOverride: string | null;
+  offlineEdgeMode: boolean;
+  networkStatusLabel: 'Online (Synced with MyChart)' | 'Offline (Local Edge Database)';
+  lastMotorEventMessage: string | null;
+  lastMotorEventTimestamp: string | null;
+  lastOpticalInspectionMessage: string | null;
+  lastOpticalInspectionTimestamp: string | null;
+  carouselDropsCount: number;
+  opticalInspectionsCount: number;
 }
 
 export interface TimePeriodGroup {
