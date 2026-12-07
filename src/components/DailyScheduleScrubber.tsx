@@ -34,17 +34,17 @@ export function DailyScheduleScrubber({
             aria-selected={isActive}
             data-testid={`timeline-bucket-${bucketId.toLowerCase()}`}
             onClick={() => onSelectBucket(bucketId)}
-            className={`min-h-[52px] px-4 py-2 rounded-full flex items-center justify-between gap-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#388BFD] ${
+            className={`min-h-[52px] px-4 py-2 rounded-full flex items-center justify-between gap-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052CC] ${
               isActive
-                ? 'bg-[#388BFD] text-white border-2 border-white shadow-[0_6px_20px_-6px_rgba(56,139,253,0.65)] scale-[1.01]'
-                : 'bg-[#161B22] hover:bg-[#1F2630] active:scale-[0.99] text-[#8B949E] hover:text-[#F0F6FC] border border-[#30363D]'
+                ? 'btn-clinical-primary border border-[#0052CC] scale-[1.01]'
+                : 'bg-white hover:bg-[#EBF4FF] active:scale-[0.99] text-[#0F172A] border border-[#D8E2EC] shadow-xs'
             }`}
           >
             <span className="flex items-center gap-2 min-w-0">
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_8px_#FFFFFF] shrink-0"
+                  className="w-2.5 h-2.5 rounded-full bg-[#00A3E0] ring-2 ring-white/80 shadow-[0_0_8px_#00A3E0] shrink-0"
                 />
               )}
               <span aria-hidden="true" className="text-base leading-none shrink-0">
@@ -58,8 +58,8 @@ export function DailyScheduleScrubber({
             <span
               className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide whitespace-nowrap shrink-0 ${
                 isActive
-                  ? 'bg-white/20 text-white'
-                  : 'bg-[#0D1117] text-[#8B949E] border border-[#30363D]'
+                  ? 'bg-white/20 text-white border border-white/30'
+                  : 'badge-clinical-ice'
               }`}
             >
               {bucket.statusBadge}

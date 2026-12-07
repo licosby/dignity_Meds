@@ -37,15 +37,19 @@ export function TopBar({
   ];
 
   return (
-    <div className="bg-white border-b border-[#E3E0D7] shrink-0">
+    <div className="bg-white border-b-2 border-[#0052CC] shadow-[0_2px_10px_-4px_rgba(10,37,64,0.12)] shrink-0">
       <header className="flex items-center justify-between gap-2 px-3.5 lg:px-4 h-14">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={() => onNavigate('HOME_DASHBOARD')}
-            className="font-display text-lg font-semibold tracking-tight text-[#192321] whitespace-nowrap shrink-0 min-h-[40px] flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B6B58] rounded"
+            className="font-display text-lg font-bold tracking-tight text-[#0A2540] whitespace-nowrap shrink-0 min-h-[40px] flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0052CC] rounded"
           >
-            DignityMeds
+            <span
+              aria-hidden="true"
+              className="w-2.5 h-2.5 rounded-full bg-[#00A3E0] shadow-[0_0_8px_rgba(0,163,224,0.65)] shrink-0"
+            />
+            <span>DignityMeds</span>
           </button>
 
           <nav
@@ -60,17 +64,17 @@ export function TopBar({
                   type="button"
                   onClick={() => onNavigate(item.id)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative min-h-[44px] px-0.5 text-[12px] font-medium whitespace-nowrap shrink-0 flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1B6B58] rounded ${
+                  className={`relative min-h-[44px] px-0.5 text-[12px] font-medium whitespace-nowrap shrink-0 flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0052CC] rounded transition-colors ${
                     isActive
-                      ? 'text-[#1B6B58] font-semibold'
-                      : 'text-[#52605C] hover:text-[#192321]'
+                      ? 'text-[#0052CC] font-semibold'
+                      : 'text-[#334155] hover:text-[#0A2540]'
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#1B6B58] rounded-t-sm"
+                      className="absolute bottom-0 left-0 right-0 h-[3px] bg-[#00A3E0] rounded-t-sm"
                     />
                   )}
                 </button>
@@ -84,14 +88,14 @@ export function TopBar({
           {/* Local Edge Privacy Shield / Offline Edge Backup Shield */}
           <div
             data-testid="header-privacy-shield"
-            className={`inline-flex items-center gap-1 px-2 py-1 rounded-full border text-[10.5px] font-semibold whitespace-nowrap transition-colors ${
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[10.5px] font-semibold whitespace-nowrap transition-colors ${
               offlineEdgeMode
-                ? 'bg-[#161B22] border-[#D29922] text-[#F0F6FC]'
-                : 'bg-[#EEF6F3] border-[#BBD9CE] text-[#145344]'
+                ? 'bg-[#FEF3C7] border-[#D97706] text-[#92400E]'
+                : 'bg-[#E8F5E9] border-[#A7F3D0] text-[#0E8345]'
             }`}
           >
             {!offlineEdgeMode && (
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1B6B58] shrink-0" aria-hidden="true" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#0E8345] shrink-0" aria-hidden="true" />
             )}
             <span>
               {offlineEdgeMode ? copy.privacyShieldOffline : copy.privacyShieldOnline}
@@ -103,7 +107,7 @@ export function TopBar({
             role="group"
             aria-label="Select interface language"
             data-testid="language-switcher"
-            className="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[#0D1117] border border-[#30363D]"
+            className="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[#F0F4F8] border border-[#D8E2EC]"
           >
             <span
               aria-hidden="true"
@@ -120,10 +124,10 @@ export function TopBar({
                   data-testid={`lang-btn-${lang.id}`}
                   aria-pressed={active}
                   onClick={() => onSelectLanguage(lang.id)}
-                  className={`min-h-[26px] px-1.5 py-0.5 rounded-full text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                  className={`min-h-[26px] px-2 py-0.5 rounded-full text-[11px] font-semibold transition-all whitespace-nowrap ${
                     active
-                      ? 'bg-[#388BFD] text-white'
-                      : 'text-[#C9D1D9] hover:text-white hover:bg-[#161B22]'
+                      ? 'btn-clinical-primary'
+                      : 'text-[#334155] hover:text-[#0A2540] hover:bg-white'
                   }`}
                 >
                   {lang.label}
@@ -135,7 +139,7 @@ export function TopBar({
           <button
             type="button"
             onClick={onOpenRefillHatch}
-            className="min-h-[36px] px-3 py-1 text-xs font-semibold text-white bg-[#192321] hover:bg-[#2B3A37] active:scale-[0.99] rounded-xl transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B6B58]"
+            className="min-h-[36px] px-3 py-1 text-xs rounded-xl btn-clinical-secondary whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052CC]"
           >
             {copy.nav.refillHatch}
           </button>

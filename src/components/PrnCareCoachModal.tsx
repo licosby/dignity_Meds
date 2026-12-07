@@ -82,7 +82,7 @@ export function PrnCareCoachModal({
     <div
       data-testid="care-coach-backdrop"
       onClick={onClose}
-      className="absolute inset-0 z-50 bg-[#0D1117]/75 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="absolute inset-0 z-50 bg-[#0A2540]/60 backdrop-blur-[2px] flex items-center justify-center p-4"
     >
       <div
         role="dialog"
@@ -90,21 +90,21 @@ export function PrnCareCoachModal({
         aria-labelledby="care-coach-modal-title"
         data-testid="care-coach-modal"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[740px] max-h-[calc(100%-16px)] overflow-y-auto rounded-2xl bg-[#161B22] border-2 border-[#D29922] text-[#F0F6FC] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.75)] p-5 sm:p-6 flex flex-col gap-4"
+        className="w-full max-w-[740px] max-h-[calc(100%-16px)] overflow-y-auto rounded-2xl bg-white border border-[#D8E2EC] text-[#0F172A] shadow-[0_24px_64px_-12px_rgba(10,37,64,0.45)] flex flex-col"
       >
-        {/* Modal Header with Amber Shield & Prominent >= 56px Close Target */}
-        <div className="flex items-start justify-between gap-4 pb-3 border-b border-[#30363D]">
+        {/* Deep Navy Clinical Header with Amber Shield & Prominent >= 56px Close Target */}
+        <div className="bg-[#0A2540] px-5 sm:px-6 py-4 border-b-2 border-[#00A3E0] flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-start gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-xl bg-[#D29922]/15 border border-[#D29922] flex items-center justify-center shrink-0">
-              <ShieldAlert className="w-7 h-7 text-[#D29922]" aria-hidden="true" />
+            <div className="w-12 h-12 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] flex items-center justify-center shrink-0">
+              <ShieldAlert className="w-7 h-7 text-[#D97706]" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#D29922]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#FCD34D]">
                 {copy.subtitle}
               </p>
               <h2
                 id="care-coach-modal-title"
-                className="font-display text-2xl font-semibold text-[#F0F6FC] leading-tight mt-0.5"
+                className="font-display text-2xl font-bold text-white leading-tight mt-0.5"
               >
                 {copy.title}
               </h2>
@@ -115,141 +115,144 @@ export function PrnCareCoachModal({
             type="button"
             data-testid="care-coach-close-btn"
             onClick={onClose}
-            className="min-h-[56px] min-w-[112px] px-5 py-2.5 rounded-xl bg-[#21262D] hover:bg-[#30363D] border border-[#484F58] hover:border-[#F0F6FC] text-[#F0F6FC] text-base font-semibold inline-flex items-center justify-center gap-2 shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D29922]"
+            className="min-h-[56px] min-w-[112px] px-5 py-2.5 rounded-xl bg-white/12 hover:bg-white/22 border border-white/30 hover:border-white text-white text-base font-bold inline-flex items-center justify-center gap-2 shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00A3E0]"
           >
             <span aria-hidden="true">✕</span>
             <span>{copy.closeLabel}</span>
           </button>
         </div>
 
-        {/* Plain-Language Explanation & Visual Countdown Pill */}
-        <div className="rounded-xl bg-[#0D1117] border border-[#30363D] p-4 space-y-3">
-          <div className="space-y-1.5">
-            <p className="text-base font-semibold text-[#F0F6FC] leading-snug">
-              {lastDispensedLine}
-            </p>
-            <p className="text-sm text-[#C9D1D9] leading-relaxed">{clinicalReasonLine}</p>
-          </div>
-
-          <div
-            data-testid="care-coach-countdown-pill"
-            className="inline-flex items-center gap-2 rounded-full bg-[#D29922]/15 border border-[#D29922] px-4 py-2 text-sm font-semibold text-[#F0F6FC]"
-          >
-            <span>{countdownPillText}</span>
-          </div>
-        </div>
-
-        {/* Empathetic Non-Pharmacological Comfort Alternatives */}
-        <div className="space-y-2.5">
-          <h3 className="text-sm font-semibold text-[#F0F6FC]">{copy.alternativesHeader}</h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {/* Alternative 1: Warm Heating Pad */}
-            <div className="rounded-xl bg-[#0D1117] border border-[#30363D] p-3.5 flex flex-col justify-between gap-3">
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-[#F0F6FC]">{copy.heatingPadTitle}</p>
-                <p className="text-xs text-[#8B949E] leading-relaxed">
-                  Gentle warmth helps relax stiff joints while your stomach rests safely.
-                </p>
-              </div>
-
-              {timerSecondsLeft !== null ? (
-                <div
-                  data-testid="comfort-timer-active"
-                  className="min-h-[44px] px-3 py-2 rounded-xl bg-[#D29922]/20 border border-[#D29922] text-[#F0F6FC] text-xs font-semibold inline-flex items-center justify-center gap-1.5 font-mono tabular-nums"
-                >
-                  <Timer className="w-4 h-4 text-[#D29922] shrink-0" aria-hidden="true" />
-                  <span>Comfort Timer: {formatTimer(timerSecondsLeft)}</span>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  data-testid="comfort-timer-btn"
-                  onClick={handleStartHeatingPadTimer}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#D29922] hover:bg-[#E3B341] text-[#0D1117] text-xs font-bold transition-colors"
-                >
-                  {copy.heatingPadButton}
-                </button>
-              )}
-            </div>
-
-            {/* Alternative 2: Hydration Check */}
-            <div className="rounded-xl bg-[#0D1117] border border-[#30363D] p-3.5 flex flex-col justify-between gap-3">
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-[#F0F6FC]">{copy.hydrationTitle}</p>
-                <p className="text-xs text-[#C9D1D9] leading-relaxed">{copy.hydrationBody}</p>
-              </div>
-
-              <button
-                type="button"
-                onClick={onToggleHydration}
-                aria-pressed={hydrationActive}
-                className={`w-full min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
-                  hydrationActive
-                    ? 'bg-[#238636]/20 border-[#3FB950] text-[#F0F6FC]'
-                    : 'bg-[#161B22] hover:bg-[#21262D] border-[#30363D] text-[#F0F6FC]'
-                }`}
-              >
-                {hydrationActive ? '✓ Hydration Reminder Set' : 'Remind Me to Sip Water'}
-              </button>
-            </div>
-
-            {/* Alternative 3: Check In With Caregiver */}
-            <div className="rounded-xl bg-[#0D1117] border border-[#30363D] p-3.5 flex flex-col justify-between gap-3">
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-[#F0F6FC]">{copy.caregiverTitle}</p>
-                <p className="text-xs text-[#8B949E] leading-relaxed">
-                  Let Sarah know you&apos;re feeling sore so she can check in gently.
-                </p>
-              </div>
-
-              {painUpdateSent ? (
-                <div
-                  data-testid="pain-update-sent-status"
-                  className="min-h-[44px] px-3 py-2 rounded-xl bg-[#238636]/20 border border-[#3FB950] text-[#F0F6FC] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#3FB950] shrink-0" aria-hidden="true" />
-                  <span>Pain Update Sent to Sarah</span>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  data-testid="send-pain-update-btn"
-                  onClick={() => setPainUpdateSent(true)}
-                  className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#21262D] hover:bg-[#30363D] border border-[#388BFD] text-[#F0F6FC] text-xs font-semibold transition-colors"
-                >
-                  {copy.caregiverButton}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Severe Pain Escalation Notice */}
-        <div className="pt-3 border-t border-[#30363D] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <p className="text-xs text-[#C9D1D9] leading-relaxed">{copy.escalationNotice}</p>
-            {clinicCallInitiated && (
-              <p
-                role="status"
-                data-testid="clinic-call-status"
-                className="text-xs font-semibold text-[#D29922]"
-              >
-                Direct clinic line dialed: Dr. Vance&apos;s Clinic (555) 234-8910 — Nurse triage
-                notified.
+        {/* Clean White & Cool Mist Clinical Body */}
+        <div className="p-5 sm:p-6 flex flex-col gap-4">
+          {/* Plain-Language Explanation & Visual Countdown Pill */}
+          <div className="rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] p-4 space-y-3">
+            <div className="space-y-1.5">
+              <p className="text-base font-bold text-[#0F172A] leading-snug">
+                {lastDispensedLine}
               </p>
-            )}
+              <p className="text-sm text-[#334155] leading-relaxed">{clinicalReasonLine}</p>
+            </div>
+
+            <div
+              data-testid="care-coach-countdown-pill"
+              className="inline-flex items-center gap-2 rounded-full bg-[#FEF3C7] border border-[#F59E0B] px-4 py-2 text-sm font-bold text-[#78350F] shadow-xs"
+            >
+              <span>{countdownPillText}</span>
+            </div>
           </div>
 
-          <button
-            type="button"
-            data-testid="call-clinic-btn"
-            onClick={() => setClinicCallInitiated(true)}
-            className="min-h-[46px] px-4 py-2 rounded-xl bg-transparent hover:bg-[#21262D] border border-[#8B949E] hover:border-[#F0F6FC] text-[#F0F6FC] text-xs font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-colors"
-          >
-            <PhoneCall className="w-4 h-4 text-[#D29922]" aria-hidden="true" />
-            {copy.callClinicButton}
-          </button>
+          {/* Empathetic Non-Pharmacological Comfort Alternatives */}
+          <div className="space-y-2.5">
+            <h3 className="text-sm font-bold text-[#0A2540]">{copy.alternativesHeader}</h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {/* Alternative 1: Warm Heating Pad */}
+              <div className="rounded-xl bg-white border border-[#D8E2EC] shadow-sm p-3.5 flex flex-col justify-between gap-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-[#0F172A]">{copy.heatingPadTitle}</p>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    Gentle warmth helps relax stiff joints while your stomach rests safely.
+                  </p>
+                </div>
+
+                {timerSecondsLeft !== null ? (
+                  <div
+                    data-testid="comfort-timer-active"
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-[#78350F] text-xs font-bold inline-flex items-center justify-center gap-1.5 font-mono tabular-nums"
+                  >
+                    <Timer className="w-4 h-4 text-[#D97706] shrink-0" aria-hidden="true" />
+                    <span>Comfort Timer: {formatTimer(timerSecondsLeft)}</span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="comfort-timer-btn"
+                    onClick={handleStartHeatingPadTimer}
+                    className="btn-clinical-primary w-full min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold"
+                  >
+                    {copy.heatingPadButton}
+                  </button>
+                )}
+              </div>
+
+              {/* Alternative 2: Hydration Check */}
+              <div className="rounded-xl bg-white border border-[#D8E2EC] shadow-sm p-3.5 flex flex-col justify-between gap-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-[#0F172A]">{copy.hydrationTitle}</p>
+                  <p className="text-xs text-[#475569] leading-relaxed">{copy.hydrationBody}</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onToggleHydration}
+                  aria-pressed={hydrationActive}
+                  className={`w-full min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
+                    hydrationActive
+                      ? 'bg-[#E8F5E9] border border-[#A7F3D0] text-[#0E8345]'
+                      : 'btn-clinical-secondary'
+                  }`}
+                >
+                  {hydrationActive ? '✓ Hydration Reminder Set' : 'Remind Me to Sip Water'}
+                </button>
+              </div>
+
+              {/* Alternative 3: Check In With Caregiver */}
+              <div className="rounded-xl bg-white border border-[#D8E2EC] shadow-sm p-3.5 flex flex-col justify-between gap-3">
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-[#0F172A]">{copy.caregiverTitle}</p>
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    Let Sarah know you&apos;re feeling sore so she can check in gently.
+                  </p>
+                </div>
+
+                {painUpdateSent ? (
+                  <div
+                    data-testid="pain-update-sent-status"
+                    className="min-h-[44px] px-3 py-2 rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] text-[#0E8345] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#0E8345] shrink-0" aria-hidden="true" />
+                    <span>Pain Update Sent to Sarah</span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="send-pain-update-btn"
+                    onClick={() => setPainUpdateSent(true)}
+                    className="btn-clinical-secondary w-full min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold"
+                  >
+                    {copy.caregiverButton}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Severe Pain Escalation Notice */}
+          <div className="pt-3.5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-1">
+              <p className="text-xs text-[#475569] leading-relaxed">{copy.escalationNotice}</p>
+              {clinicCallInitiated && (
+                <p
+                  role="status"
+                  data-testid="clinic-call-status"
+                  className="text-xs font-bold text-[#0052CC]"
+                >
+                  Direct clinic line dialed: Dr. Vance&apos;s Clinic (555) 234-8910 — Nurse triage
+                  notified.
+                </p>
+              )}
+            </div>
+
+            <button
+              type="button"
+              data-testid="call-clinic-btn"
+              onClick={() => setClinicCallInitiated(true)}
+              className="btn-clinical-secondary min-h-[46px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+            >
+              <PhoneCall className="w-4 h-4 text-[#0052CC]" aria-hidden="true" />
+              {copy.callClinicButton}
+            </button>
+          </div>
         </div>
       </div>
     </div>

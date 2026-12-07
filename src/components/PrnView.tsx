@@ -51,15 +51,15 @@ export function PrnView({
       {/* Header */}
       <div className="flex items-center justify-between gap-4 shrink-0">
         <div>
-          <h1 className="font-display text-2xl lg:text-[30px] leading-tight font-semibold text-[#192321]">
+          <h1 className="font-display text-2xl lg:text-[30px] leading-tight font-bold text-[#0A2540]">
             As-Needed (PRN) Relief
           </h1>
-          <p className="text-sm text-[#52605C]">
+          <p className="text-sm text-[#475569]">
             Gentle spacing protection so every discretionary dose stays kind to your stomach and
             liver
           </p>
         </div>
-        <div className="font-mono text-2xl font-semibold text-[#192321] tabular-nums">
+        <div className="font-mono text-2xl font-bold text-[#0A2540] tabular-nums">
           {currentTime}
         </div>
       </div>
@@ -67,10 +67,10 @@ export function PrnView({
       {state.lastCupTakenMessage && (
         <section
           aria-live="polite"
-          className="rounded-xl bg-[#EEF6F3] border border-[#C6E0D6] px-5 py-2.5 flex items-center gap-3 shrink-0"
+          className="rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] px-5 py-2.5 flex items-center gap-3 shrink-0 shadow-xs"
         >
-          <CheckCircle2 className="w-6 h-6 text-[#1B6B58] shrink-0" aria-hidden="true" />
-          <p className="font-display text-lg font-medium text-[#124A3D] truncate">
+          <CheckCircle2 className="w-6 h-6 text-[#0E8345] shrink-0" aria-hidden="true" />
+          <p className="font-display text-lg font-semibold text-[#065F46] truncate">
             {state.lastCupTakenMessage}
           </p>
         </section>
@@ -80,12 +80,12 @@ export function PrnView({
         {/* PRN Medication Selector Shelf (4 cols) */}
         <section
           aria-label="As-needed medications"
-          className="lg:col-span-4 bg-white rounded-2xl border border-[#E3E0D7] p-5 flex flex-col gap-3 min-h-0"
+          className="lg:col-span-4 bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-5 flex flex-col gap-3 min-h-0"
         >
-          <h2 className="font-display text-xl font-semibold text-[#192321] pb-2 border-b border-[#ECEAE2] shrink-0">
+          <h2 className="font-display text-xl font-bold text-[#0F172A] pb-2 border-b border-[#E2E8F0] shrink-0">
             Your As-Needed Shelf
           </h2>
-          <div className="divide-y divide-[#ECEAE2] flex-1 flex flex-col justify-start">
+          <div className="divide-y divide-[#E2E8F0] flex-1 flex flex-col justify-start">
             {state.prnMeds.map((med) => {
               const medEval = evaluatePrnLockout(med, state.stationMinutes);
               const isSelected = med.id === selectedPrn.id;
@@ -95,8 +95,10 @@ export function PrnView({
                   key={med.id}
                   type="button"
                   onClick={() => onSelectPrn(med.id)}
-                  className={`w-full text-left py-3.5 px-3 rounded-xl transition-colors flex items-center justify-between gap-3 min-h-[72px] focus-visible:outline-2 focus-visible:outline-[#1B6B58] ${
-                    isSelected ? 'bg-[#EEF6F3]' : 'hover:bg-[#FAF9F5]'
+                  className={`w-full text-left py-3.5 px-3 rounded-xl transition-colors flex items-center justify-between gap-3 min-h-[72px] focus-visible:outline-2 focus-visible:outline-[#0052CC] ${
+                    isSelected
+                      ? 'bg-[#EBF4FF] border border-[#C2DCFF]'
+                      : 'hover:bg-[#F8FAFC]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -107,24 +109,24 @@ export function PrnView({
                     />
                     <div className="min-w-0">
                       <p
-                        className={`text-base font-semibold truncate ${
-                          isSelected ? 'text-[#124A3D]' : 'text-[#192321]'
+                        className={`text-base font-bold truncate ${
+                          isSelected ? 'text-[#0A2540]' : 'text-[#0F172A]'
                         }`}
                       >
                         {med.name} {med.dose}
                       </p>
-                      <p className="text-xs text-[#52605C] truncate mt-0.5">{med.purpose}</p>
+                      <p className="text-xs text-[#475569] truncate mt-0.5">{med.purpose}</p>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
                     <span
-                      className={`text-xs font-semibold tabular-nums ${
-                        medEval.isLocked ? 'text-[#B45309]' : 'text-[#1B6B58]'
+                      className={`text-xs font-bold tabular-nums ${
+                        medEval.isLocked ? 'text-[#D97706]' : 'text-[#0E8345]'
                       }`}
                     >
                       {medEval.isLocked ? `Wait ${medEval.cooldownLabel}` : 'Available'}
                     </span>
-                    <p className="text-[11px] text-[#6A7672] mt-0.5">Every {med.intervalHours}h</p>
+                    <p className="text-[11px] text-[#64748B] mt-0.5">Every {med.intervalHours}h</p>
                   </div>
                 </button>
               );
@@ -135,7 +137,7 @@ export function PrnView({
         {/* Active PRN Safety Guard Detail Panel (8 cols) */}
         <section
           aria-label="Selected PRN medication safety details"
-          className="lg:col-span-8 bg-white rounded-2xl border border-[#E3E0D7] p-6 flex flex-col justify-between gap-4 min-h-0"
+          className="lg:col-span-8 bg-white rounded-2xl border border-[#D8E2EC] shadow-md p-6 flex flex-col justify-between gap-4 min-h-0"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-4 min-w-0">
@@ -145,24 +147,24 @@ export function PrnView({
                 size="lg"
               />
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#52605C]">
+                <p className="text-xs font-semibold text-[#475569]">
                   {selectedVisual.label} · {selectedPrn.drugType} · Safe spacing: every{' '}
                   {selectedPrn.intervalHours} hours
                 </p>
-                <h2 className="font-display text-2xl lg:text-3xl font-semibold text-[#192321] mt-0.5 leading-tight">
+                <h2 className="font-display text-2xl lg:text-3xl font-bold text-[#0F172A] mt-0.5 leading-tight">
                   {selectedPrn.id === 'ibuprofen-200' ? (
                     copy.dosing.prnQuickCardTitle
                   ) : (
                     <>
                       {selectedPrn.name}{' '}
-                      <span className="text-[#1B6B58] font-medium">{selectedPrn.dose}</span>
+                      <span className="text-[#0052CC] font-semibold">{selectedPrn.dose}</span>
                     </>
                   )}
                 </h2>
-                <p className="text-sm text-[#52605C] mt-0.5">
+                <p className="text-sm text-[#475569] mt-0.5">
                   Last taken:{' '}
-                  <span className="font-medium text-[#192321]">{evaluation.lastTakenLabel}</span> ·{' '}
-                  <span className="tabular-nums">{selectedPrn.dosesLeft}</span> doses in station
+                  <span className="font-semibold text-[#0F172A]">{evaluation.lastTakenLabel}</span> ·{' '}
+                  <span className="tabular-nums font-semibold text-[#0F172A]">{selectedPrn.dosesLeft}</span> doses in station
                 </p>
               </div>
             </div>
@@ -173,14 +175,14 @@ export function PrnView({
                   type="button"
                   data-testid="prn-hopper-locked-badge"
                   onClick={onOpenCareCoach}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FDF9F0] hover:bg-[#FAEFD6] border border-[#D29922] text-sm font-semibold text-[#92400E] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-sm font-bold text-[#92400E] transition-colors cursor-pointer shadow-xs"
                 >
-                  <Lock className="w-4 h-4" aria-hidden="true" />
+                  <Lock className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
                   <span>Hopper Locked</span>
                   <Info className="w-3.5 h-3.5 ml-0.5" aria-hidden="true" />
                 </button>
               ) : (
-                <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B6B58]">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] text-sm font-bold text-[#0E8345]">
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                   <span>Safe Window Open</span>
                 </div>
@@ -194,24 +196,24 @@ export function PrnView({
               type="button"
               data-testid="prn-interval-guard-banner"
               onClick={onOpenCareCoach}
-              className="w-full text-left rounded-xl bg-[#FDF9F0] hover:bg-[#FAF1DB] border border-[#E8CFA0] p-4 flex items-center justify-between gap-4 transition-colors cursor-pointer"
+              className="w-full text-left rounded-xl bg-[#FEF3C7]/85 hover:bg-[#FEF3C7] border border-[#F59E0B] p-4 flex items-center justify-between gap-4 transition-colors cursor-pointer"
             >
               <div>
-                <h3 className="text-xs font-semibold text-[#92400E] flex items-center gap-1.5">
+                <h3 className="text-xs font-bold text-[#92400E] flex items-center gap-1.5">
                   <span>Dosing Interval Protection</span>
-                  <span className="underline underline-offset-2 font-medium">
+                  <span className="underline underline-offset-2 font-semibold text-[#0052CC]">
                     · {copy.dosing.prnQuickCardHint}
                   </span>
                 </h3>
-                <p className="text-base leading-relaxed text-[#5C3A16] mt-1">
+                <p className="text-base leading-relaxed text-[#78350F] mt-1">
                   {selectedPrn.id === 'ibuprofen-200'
                     ? copy.careCoach.ibuprofenReason
                     : evaluation.explanation}
                 </p>
               </div>
-              <div className="text-right shrink-0 pl-4 border-l border-[#E8CFA0]">
-                <span className="text-xs font-medium text-[#78350F] block">Next Safe Dose</span>
-                <span className="font-mono text-lg font-semibold text-[#92400E] tabular-nums whitespace-nowrap">
+              <div className="text-right shrink-0 pl-4 border-l border-[#F59E0B]/60">
+                <span className="text-xs font-semibold text-[#78350F] block">Next Safe Dose</span>
+                <span className="font-mono text-lg font-bold text-[#92400E] tabular-nums whitespace-nowrap">
                   {selectedPrn.id === 'ibuprofen-200'
                     ? copy.dosing.prnQuickCardCountdown
                     : evaluation.cooldownLabel}
@@ -219,8 +221,8 @@ export function PrnView({
               </div>
             </button>
           ) : (
-            <div className="rounded-xl bg-[#F3F8F6] border border-[#CFE3DB] p-4">
-              <p className="text-base leading-relaxed text-[#1E3B33]">
+            <div className="rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] p-4">
+              <p className="text-base leading-relaxed text-[#065F46]">
                 {evaluation.explanation}
               </p>
             </div>
@@ -228,9 +230,9 @@ export function PrnView({
 
           {/* Giant Touch Dispense CTA */}
           {isCupReadyThis ? (
-            <div className="rounded-xl bg-[#EEF6F3] border border-[#BBD9CE] p-4 space-y-3">
-              <div className="flex items-center gap-2.5 text-[#124A3D]">
-                <CupSoda className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <div className="rounded-xl bg-[#EBF4FF] border border-[#93C5FD] p-4 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#0A2540]">
+                <CupSoda className="w-5 h-5 text-[#0052CC] shrink-0" aria-hidden="true" />
                 <p className="text-base font-semibold">
                   {selectedPrn.name} {selectedPrn.dose} cup verified in the tray.
                 </p>
@@ -238,15 +240,15 @@ export function PrnView({
               <button
                 type="button"
                 onClick={onLiftCup}
-                className="w-full min-h-[64px] px-6 py-3.5 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-xl font-semibold transition-all"
+                className="btn-clinical-primary w-full min-h-[64px] px-6 py-3.5 rounded-xl text-xl font-bold"
               >
                 Lift {selectedPrn.name} Cup from Tray
               </button>
             </div>
           ) : isAwaitingConfirmThis ? (
-            <div className="rounded-xl bg-[#EEF6F3] border border-[#BBD9CE] p-4 space-y-3">
-              <div className="flex items-center gap-2.5 text-[#124A3D]">
-                <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <div className="rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] p-4 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#065F46]">
+                <CheckCircle2 className="w-5 h-5 text-[#0E8345] shrink-0" aria-hidden="true" />
                 <p className="text-base font-semibold">
                   Tray is empty — tap below once you&apos;ve taken {selectedPrn.name}.
                 </p>
@@ -254,7 +256,7 @@ export function PrnView({
               <button
                 type="button"
                 onClick={onConfirmTaken}
-                className="w-full min-h-[64px] px-6 py-3.5 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-xl font-semibold transition-all"
+                className="w-full min-h-[64px] px-6 py-3.5 rounded-xl bg-[#0E8345] hover:bg-[#0A6C38] text-white text-xl font-bold transition-all shadow-sm"
               >
                 Hey, I took those
               </button>
@@ -264,9 +266,9 @@ export function PrnView({
               type="button"
               data-testid="prn-request-locked-btn"
               onClick={onOpenCareCoach}
-              className="w-full min-h-[66px] px-6 py-4 rounded-xl bg-[#161B22] hover:bg-[#21262D] border-2 border-[#D29922] text-[#F0F6FC] text-lg font-semibold inline-flex items-center justify-center gap-3 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D29922]"
+              className="w-full min-h-[66px] px-6 py-4 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border-2 border-[#D97706] text-[#0A2540] text-lg font-bold inline-flex items-center justify-center gap-3 transition-colors cursor-pointer shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706]"
             >
-              <Lock className="w-5 h-5 text-[#D29922] shrink-0" aria-hidden="true" />
+              <Lock className="w-5 h-5 text-[#D97706] shrink-0" aria-hidden="true" />
               <span>
                 Request PRN Dose — {selectedPrn.name} {selectedPrn.dose} (Safe Guard Active · Tap
                 for Care Coach)
@@ -282,21 +284,21 @@ export function PrnView({
                 selectedPrn.dosesLeft === 0
               }
               onClick={() => onDispensePrn(selectedPrn.id)}
-              className="w-full min-h-[66px] px-6 py-4 rounded-xl text-white text-xl font-semibold transition-all bg-[#1B6B58] hover:bg-[#155747] active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B6B58]"
+              className="btn-clinical-primary w-full min-h-[66px] px-6 py-4 rounded-xl text-xl font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0052CC]"
             >
               Dispense {selectedPrn.name} {selectedPrn.dose} Now
             </button>
           )}
 
           {/* Non-Pharmacological Comfort Tips */}
-          <div className="pt-3 border-t border-[#ECEAE2] space-y-3">
+          <div className="pt-3 border-t border-[#E2E8F0] space-y-3">
             <div className="flex items-start gap-2.5">
-              <HeartHandshake className="w-5 h-5 text-[#1B6B58] shrink-0 mt-0.5" aria-hidden="true" />
+              <HeartHandshake className="w-5 h-5 text-[#0052CC] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
-                <h3 className="text-sm font-semibold text-[#192321]">
+                <h3 className="text-sm font-bold text-[#0F172A]">
                   Gentle Comfort Ideas While You Rest
                 </h3>
-                <p className="text-sm text-[#52605C] mt-0.5">{selectedPrn.comfortTip}</p>
+                <p className="text-sm text-[#475569] mt-0.5">{selectedPrn.comfortTip}</p>
               </div>
             </div>
 
@@ -307,10 +309,10 @@ export function PrnView({
                   type="button"
                   onClick={() => onToggleComfortReminder(rem.id)}
                   aria-pressed={rem.active}
-                  className={`min-h-[46px] px-4 py-2 rounded-xl text-sm font-medium border transition-colors ${
+                  className={`min-h-[46px] px-4 py-2 rounded-xl text-sm font-semibold border transition-colors ${
                     rem.active
-                      ? 'bg-[#EEF6F3] border-[#1B6B58] text-[#124A3D]'
-                      : 'bg-[#F8F7F3] border-[#DFDCD2] text-[#2C3A37] hover:bg-[#F0EEE6]'
+                      ? 'bg-[#EBF4FF] border-[#0052CC] text-[#004085]'
+                      : 'bg-[#F0F4F8] border-[#D8E2EC] text-[#334155] hover:bg-[#E2EBF4]'
                   }`}
                 >
                   {rem.active ? `Active: ${rem.label}` : rem.label}

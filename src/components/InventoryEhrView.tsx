@@ -64,14 +64,12 @@ export function InventoryEhrView({
   const [activeSubTab, setActiveSubTab] = useState<InventorySubTab>('REFILLS');
   const [alertPage, setAlertPage] = useState(1);
 
-  // Caregiver PIN state
   const [pinTargetNotifId, setPinTargetNotifId] = useState<string | null>(null);
   const [ackPinInput, setAckPinInput] = useState('');
   const [ackPinError, setAckPinError] = useState<string | null>(null);
 
   const unacknowledgedAlerts = state.caregiverNotifications.filter((n) => !n.acknowledged);
 
-  // Paginated caregiver alerts (3 per page)
   const totalAlertPages = Math.max(
     1,
     Math.ceil(state.caregiverNotifications.length / ALERT_PAGE_SIZE)
@@ -130,20 +128,20 @@ export function InventoryEhrView({
   return (
     <div className="h-full overflow-hidden flex flex-col px-6 py-2.5 gap-2.5">
       {/* Header: Prescription Inventory & Clinical Health Records + Source Mode Toggle + Sub-Tabs */}
-      <div className="shrink-0 space-y-2 pb-2 border-b border-[#E3E0D7]">
+      <div className="shrink-0 space-y-2 pb-2 border-b border-[#D8E2EC]">
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5 flex-wrap">
               <h1
                 data-testid="inventory-header-title"
-                className="font-display text-xl lg:text-2xl font-semibold text-[#192321] leading-tight whitespace-nowrap"
+                className="font-display text-xl lg:text-2xl font-bold text-[#0A2540] leading-tight whitespace-nowrap"
               >
                 {copy.inventory.headerTitle}
               </h1>
               {state.scheduleMode === 'EPIC_MYCHART_EHR' && (
                 <span
                   data-testid="live-fhir-sync-badge"
-                  className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#388BFD]/15 border border-[#388BFD] text-[#1D4ED8] text-xs font-semibold whitespace-nowrap"
+                  className="badge-clinical-ice inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold whitespace-nowrap"
                 >
                   {copy.inventory.liveSyncBadge}
                 </span>
@@ -157,16 +155,16 @@ export function InventoryEhrView({
               role="group"
               aria-label="Schedule source mode"
               data-testid="inventory-source-toggle"
-              className="inline-flex items-center p-0.5 bg-[#0D1117] border border-[#30363D] rounded-xl"
+              className="inline-flex items-center p-0.5 bg-[#E2EBF4] border border-[#CBD9E6] rounded-xl"
             >
               <button
                 type="button"
                 onClick={() => handleSwitchScheduleMode('MANUAL_SETUP')}
                 aria-pressed={state.scheduleMode === 'MANUAL_SETUP'}
-                className={`min-h-[36px] px-3 py-1 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors ${
+                className={`min-h-[36px] px-3 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all ${
                   state.scheduleMode === 'MANUAL_SETUP'
-                    ? 'bg-[#388BFD] text-white'
-                    : 'text-[#C9D1D9] hover:text-white'
+                    ? 'btn-clinical-primary'
+                    : 'text-[#334155] hover:text-[#0A2540]'
                 }`}
               >
                 {copy.inventory.manualEntryToggle}
@@ -175,10 +173,10 @@ export function InventoryEhrView({
                 type="button"
                 onClick={() => handleSwitchScheduleMode('EPIC_MYCHART_EHR')}
                 aria-pressed={state.scheduleMode === 'EPIC_MYCHART_EHR'}
-                className={`min-h-[36px] px-3 py-1 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors ${
+                className={`min-h-[36px] px-3 py-1 text-xs font-bold rounded-lg whitespace-nowrap transition-all ${
                   state.scheduleMode === 'EPIC_MYCHART_EHR'
-                    ? 'bg-[#388BFD] text-white'
-                    : 'text-[#C9D1D9] hover:text-white'
+                    ? 'btn-clinical-primary'
+                    : 'text-[#334155] hover:text-[#0A2540]'
                 }`}
               >
                 {copy.inventory.myChartSyncedToggle}
@@ -223,10 +221,10 @@ export function InventoryEhrView({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveSubTab(tab.id)}
-                  className={`min-h-[38px] px-3.5 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors border ${
+                  className={`min-h-[38px] px-3.5 py-1 rounded-xl text-xs font-bold whitespace-nowrap transition-colors border ${
                     isSelected
-                      ? 'bg-[#161B22] text-[#F0F6FC] border-[#388BFD]'
-                      : 'bg-white text-[#3E4946] border-[#E3E0D7] hover:bg-[#FAF9F5]'
+                      ? 'bg-[#0A2540] text-white border-[#0A2540] shadow-xs'
+                      : 'bg-white text-[#334155] border-[#D8E2EC] hover:bg-[#EBF4FF] hover:text-[#0052CC]'
                   }`}
                 >
                   {tab.label}
@@ -235,15 +233,15 @@ export function InventoryEhrView({
             })}
           </div>
 
-          <div className="flex items-center gap-1.5 text-xs text-[#52605C]">
-            <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 text-xs text-[#475569]">
+            <Building2 className="w-3.5 h-3.5 text-[#0052CC]" aria-hidden="true" />
             <span>Preferred Pharmacy:</span>
             <button
               type="button"
               onClick={() =>
                 onSelectPharmacy(state.selectedPharmacy === 'Walgreens' ? 'CVS' : 'Walgreens')
               }
-              className="font-semibold text-[#192321] underline underline-offset-2"
+              className="font-bold text-[#0052CC] hover:text-[#0A2540] underline underline-offset-2"
             >
               {state.selectedPharmacy} #4012
             </button>
@@ -268,10 +266,10 @@ export function InventoryEhrView({
         >
           <div className="flex items-center justify-between gap-4 shrink-0">
             <div>
-              <h2 className="font-display text-xl font-semibold text-[#192321]">
+              <h2 className="font-display text-xl font-bold text-[#0A2540]">
                 Caregiver Push Notifications ({state.caregiverName})
               </h2>
-              <p className="text-xs text-[#52605C]">
+              <p className="text-xs text-[#475569]">
                 Sent to {state.caregiverName} ({state.caregiverRelationship}) for missed critical
                 doses and 5-dose low-supply notices · Caregiver PIN required to acknowledge
               </p>
@@ -284,19 +282,19 @@ export function InventoryEhrView({
                     type="button"
                     disabled={safeAlertPage <= 1}
                     onClick={() => setAlertPage((p) => Math.max(1, p - 1))}
-                    className="min-h-[42px] px-2.5 rounded-xl border border-[#D4D0C5] bg-white disabled:opacity-40 text-xs font-semibold text-[#192321]"
+                    className="min-h-[42px] px-2.5 rounded-xl border border-[#D8E2EC] bg-white disabled:opacity-40 text-xs font-semibold text-[#0F172A]"
                     aria-label="Previous alerts page"
                   >
                     <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
-                  <span className="font-mono text-xs font-semibold text-[#52605C] px-1">
+                  <span className="font-mono text-xs font-semibold text-[#475569] px-1">
                     {safeAlertPage}/{totalAlertPages}
                   </span>
                   <button
                     type="button"
                     disabled={safeAlertPage >= totalAlertPages}
                     onClick={() => setAlertPage((p) => Math.min(totalAlertPages, p + 1))}
-                    className="min-h-[42px] px-2.5 rounded-xl border border-[#D4D0C5] bg-white disabled:opacity-40 text-xs font-semibold text-[#192321]"
+                    className="min-h-[42px] px-2.5 rounded-xl border border-[#D8E2EC] bg-white disabled:opacity-40 text-xs font-semibold text-[#0F172A]"
                     aria-label="Next alerts page"
                   >
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -310,7 +308,7 @@ export function InventoryEhrView({
                 <button
                   type="button"
                   onClick={() => onSimulateMissedDose('lisinopril-10')}
-                  className="min-h-[44px] px-4 py-2 rounded-xl border border-[#D4D0C5] bg-white hover:bg-[#FAF9F5] text-sm font-semibold text-[#192321] whitespace-nowrap"
+                  className="btn-clinical-secondary min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap"
                 >
                   Simulate Missed 8:00 AM Dose
                 </button>
@@ -319,10 +317,10 @@ export function InventoryEhrView({
           </div>
 
           <div className="flex-1 min-h-0 grid grid-cols-12 gap-4 overflow-hidden">
-            {/* Left 7 Cols: Caregiver Alerts List (NO View Push Payload button) */}
+            {/* Left 7 Cols: Caregiver Alerts List */}
             <div className="col-span-7 flex flex-col gap-2.5 min-h-0 overflow-hidden">
               {pagedAlerts.length === 0 ? (
-                <div className="flex-1 rounded-2xl bg-white border border-[#E3E0D7] p-6 flex items-center justify-center text-base text-[#52605C]">
+                <div className="flex-1 rounded-2xl bg-white border border-[#D8E2EC] shadow-sm p-6 flex items-center justify-center text-base text-[#475569]">
                   No caregiver notifications have been triggered yet today.
                 </div>
               ) : (
@@ -334,10 +332,10 @@ export function InventoryEhrView({
                     <article
                       key={notif.id}
                       data-testid={`caregiver-notif-${notif.id}`}
-                      className={`rounded-2xl bg-white border p-4 flex flex-col justify-between gap-2.5 transition-colors ${
+                      className={`rounded-2xl bg-white border shadow-sm p-4 flex flex-col justify-between gap-2.5 transition-colors ${
                         isPinSelected
-                          ? 'border-[#1B6B58] ring-2 ring-[#1B6B58]/20'
-                          : 'border-[#E3E0D7]'
+                          ? 'border-[#0052CC] ring-2 ring-[#0052CC]/20'
+                          : 'border-[#D8E2EC]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -350,29 +348,29 @@ export function InventoryEhrView({
                           <div className="min-w-0 space-y-0.5">
                             <div className="flex flex-wrap items-center gap-x-2 text-xs">
                               <span
-                                className={`font-semibold ${
-                                  isMissed ? 'text-[#991B1B]' : 'text-[#92400E]'
+                                className={`font-bold ${
+                                  isMissed ? 'text-[#DC2626]' : 'text-[#D97706]'
                                 }`}
                               >
                                 {isMissed ? 'Alert: Missed Dose' : 'Alert: Low Supply'}
                               </span>
-                              <span aria-hidden="true" className="text-[#B8B3A7]">
+                              <span aria-hidden="true" className="text-[#94A3B8]">
                                 ·
                               </span>
-                              <span className="font-medium text-[#192321]">
+                              <span className="font-semibold text-[#0F172A]">
                                 {notif.medication.name} {notif.medication.dose}
                               </span>
-                              <span aria-hidden="true" className="text-[#B8B3A7]">
+                              <span aria-hidden="true" className="text-[#94A3B8]">
                                 ·
                               </span>
-                              <span className="font-mono text-[#52605C] tabular-nums">
+                              <span className="font-mono text-[#475569] tabular-nums">
                                 {notif.timestamp}
                               </span>
                             </div>
-                            <h3 className="text-base font-semibold text-[#192321] leading-snug">
+                            <h3 className="text-base font-bold text-[#0F172A] leading-snug">
                               {notif.push_notification.title}
                             </h3>
-                            <p className="text-sm text-[#3E4946] leading-snug line-clamp-2">
+                            <p className="text-sm text-[#334155] leading-snug line-clamp-2">
                               {notif.push_notification.body}
                             </p>
                           </div>
@@ -380,7 +378,7 @@ export function InventoryEhrView({
 
                         <div className="shrink-0">
                           {notif.acknowledged ? (
-                            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B6B58] px-3 py-2 rounded-xl bg-[#EEF6F3] border border-[#C6E0D6] whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E8345] px-3 py-2 rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] whitespace-nowrap">
                               <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                               Acknowledged by {notif.acknowledgedBy ?? state.caregiverName}
                             </span>
@@ -391,7 +389,7 @@ export function InventoryEhrView({
                                 isPinSelected ? closeAckPinPanel() : openAckPinPanel(notif.id)
                               }
                               aria-expanded={isPinSelected}
-                              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#192321] hover:bg-[#2B3A37] text-white text-xs font-semibold whitespace-nowrap"
+                              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0A2540] hover:bg-[#13355A] text-white text-xs font-bold whitespace-nowrap transition-colors"
                             >
                               <Lock className="w-3.5 h-3.5" aria-hidden="true" />
                               {isPinSelected ? 'Cancel PIN' : 'Caregiver Acknowledge (PIN)'}
@@ -400,7 +398,7 @@ export function InventoryEhrView({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-[#52605C] pt-1 border-t border-[#F0EFE9]">
+                      <div className="flex items-center justify-between text-xs text-[#475569] pt-1 border-t border-[#E2E8F0]">
                         <span>
                           Recipient: {notif.recipient.name} ({notif.recipient.device_channel})
                         </span>
@@ -417,23 +415,23 @@ export function InventoryEhrView({
               {activePinNotif ? (
                 <div
                   data-testid="caregiver-ack-pin-panel"
-                  className="h-full rounded-2xl bg-white border-2 border-[#1B6B58] p-4 flex flex-col justify-between gap-2.5"
+                  className="h-full rounded-2xl bg-white border-2 border-[#0052CC] shadow-md p-4 flex flex-col justify-between gap-2.5"
                 >
                   <div className="flex items-start gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-[#EEF6F3] border border-[#C6E0D6] flex items-center justify-center shrink-0">
-                      <KeyRound className="w-4 h-4 text-[#1B6B58]" aria-hidden="true" />
+                    <div className="w-9 h-9 rounded-xl bg-[#EBF4FF] border border-[#C2DCFF] flex items-center justify-center shrink-0">
+                      <KeyRound className="w-4 h-4 text-[#0052CC]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <h3 className="text-base font-semibold text-[#192321] leading-tight">
+                      <h3 className="text-base font-bold text-[#0F172A] leading-tight">
                         Caregiver PIN Required
                       </h3>
-                      <p className="text-xs text-[#52605C] mt-0.5">
+                      <p className="text-xs text-[#475569] mt-0.5">
                         Confirming{' '}
-                        <span className="font-semibold text-[#192321]">
+                        <span className="font-semibold text-[#0F172A]">
                           {activePinNotif.medication.name} {activePinNotif.medication.dose}
                         </span>{' '}
                         · Demo PIN:{' '}
-                        <span className="font-mono font-semibold text-[#192321]">
+                        <span className="font-mono font-bold text-[#0052CC]">
                           {CAREGIVER_PIN_CODE}
                         </span>
                       </p>
@@ -465,10 +463,10 @@ export function InventoryEhrView({
                           handleConfirmAckPin(activePinNotif.id);
                         }
                       }}
-                      className="w-full min-h-[46px] px-4 rounded-xl bg-[#FAF9F5] border border-[#CFCAC0] font-mono text-2xl tracking-[0.4em] text-center text-[#192321] focus:outline-2 focus:outline-[#1B6B58]"
+                      className="w-full min-h-[46px] px-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] font-mono text-2xl tracking-[0.4em] text-center text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
                     />
                     {ackPinError && (
-                      <p role="alert" className="text-xs font-semibold text-[#991B1B] mt-1">
+                      <p role="alert" className="text-xs font-bold text-[#DC2626] mt-1">
                         {ackPinError}
                       </p>
                     )}
@@ -489,7 +487,7 @@ export function InventoryEhrView({
                                 setAckPinInput('');
                                 setAckPinError(null);
                               }}
-                              className="min-h-[44px] rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] hover:bg-[#ECEAE2] text-xs font-semibold text-[#52605C]"
+                              className="min-h-[44px] rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] hover:bg-[#E2EBF4] text-xs font-bold text-[#475569]"
                             >
                               Clear
                             </button>
@@ -505,7 +503,7 @@ export function InventoryEhrView({
                                 setAckPinInput((prev) => prev.slice(0, -1));
                                 setAckPinError(null);
                               }}
-                              className="min-h-[44px] rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] hover:bg-[#ECEAE2] text-base font-semibold text-[#52605C]"
+                              className="min-h-[44px] rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] hover:bg-[#E2EBF4] text-base font-bold text-[#475569]"
                             >
                               ⌫
                             </button>
@@ -516,7 +514,7 @@ export function InventoryEhrView({
                             key={key}
                             type="button"
                             onClick={() => handleAckPinDigit(key)}
-                            className="min-h-[44px] rounded-xl bg-white border border-[#D4D0C5] hover:bg-[#F0EEE6] text-lg font-semibold font-mono text-[#192321]"
+                            className="min-h-[44px] rounded-xl bg-white border border-[#D8E2EC] hover:bg-[#EBF4FF] text-lg font-bold font-mono text-[#0F172A]"
                           >
                             {key}
                           </button>
@@ -530,42 +528,42 @@ export function InventoryEhrView({
                       type="button"
                       disabled={ackPinInput.length !== 4}
                       onClick={() => handleConfirmAckPin(activePinNotif.id)}
-                      className="min-h-[46px] flex-1 px-4 py-2 rounded-xl bg-[#1B6B58] hover:bg-[#155747] disabled:opacity-40 text-white text-sm font-semibold whitespace-nowrap"
+                      className="btn-clinical-primary min-h-[46px] flex-1 px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap"
                     >
                       Verify PIN &amp; Acknowledge
                     </button>
                     <button
                       type="button"
                       onClick={closeAckPinPanel}
-                      className="min-h-[46px] px-4 py-2 rounded-xl border border-[#D4D0C5] bg-white hover:bg-[#F0EEE6] text-[#192321] text-sm font-semibold"
+                      className="min-h-[46px] px-4 py-2 rounded-xl border border-[#D8E2EC] bg-white hover:bg-[#F0F4F8] text-[#0F172A] text-sm font-semibold"
                     >
                       Cancel
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="h-full rounded-2xl bg-[#FAF9F5] border border-[#E3E0D7] p-6 flex flex-col justify-center items-center text-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#DDD9CE] flex items-center justify-center">
-                    <ShieldCheck className="w-6 h-6 text-[#1B6B58]" aria-hidden="true" />
+                <div className="h-full rounded-2xl bg-white border border-[#D8E2EC] shadow-sm p-6 flex flex-col justify-center items-center text-center gap-3">
+                  <div className="w-12 h-12 rounded-2xl bg-[#EBF4FF] border border-[#C2DCFF] flex items-center justify-center">
+                    <ShieldCheck className="w-6 h-6 text-[#0052CC]" aria-hidden="true" />
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-[#192321]">
+                  <h3 className="font-display text-xl font-bold text-[#0A2540]">
                     Caregiver PIN Protection
                   </h3>
-                  <p className="text-sm text-[#52605C] max-w-xs leading-relaxed">
+                  <p className="text-sm text-[#475569] max-w-xs leading-relaxed">
                     Only {state.caregiverName} can clear push alerts using her 4-digit Caregiver
-                    PIN (<span className="font-mono font-semibold text-[#192321]">{CAREGIVER_PIN_CODE}</span>), preventing accidental dismissal.
+                    PIN (<span className="font-mono font-bold text-[#0052CC]">{CAREGIVER_PIN_CODE}</span>), preventing accidental dismissal.
                   </p>
                   {unacknowledgedAlerts.length > 0 ? (
                     <button
                       type="button"
                       onClick={() => openAckPinPanel(unacknowledgedAlerts[0].id)}
-                      className="min-h-[48px] px-5 py-2.5 rounded-xl bg-[#192321] hover:bg-[#2B3A37] text-white text-sm font-semibold inline-flex items-center gap-2 mt-1"
+                      className="btn-clinical-primary min-h-[48px] px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-2 mt-1"
                     >
                       <Bell className="w-4 h-4" aria-hidden="true" />
                       Enter PIN to Acknowledge Next Alert
                     </button>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1B6B58] mt-1">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0E8345] mt-1">
                       <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                       All caregiver alerts acknowledged
                     </span>
@@ -577,7 +575,7 @@ export function InventoryEhrView({
         </section>
       )}
 
-      {/* TAB 3: MEDICATION HISTORY (PAGINATED ZERO-SCROLL) */}
+      {/* TAB 3: MEDICATION HISTORY */}
       {activeSubTab === 'HISTORY' && (
         <div className="flex-1 min-h-0 overflow-hidden">
           <MedicationHistoryTab
@@ -587,7 +585,7 @@ export function InventoryEhrView({
         </div>
       )}
 
-      {/* TAB 4: MANUAL SETUP (BACKEND FORMULARY DROPDOWN) */}
+      {/* TAB 4: MANUAL SETUP */}
       {activeSubTab === 'MANUAL_SETUP' && (
         <div className="flex-1 min-h-0 overflow-hidden">
           <BackendMedicationSetupPanel

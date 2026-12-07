@@ -120,17 +120,17 @@ const VISUAL_DEFINITIONS: Record<MedicationVisualType, MedicationVisualIdentity>
     type: 'GENERAL_RX',
     label: 'Prescription',
     iconName: 'pill',
-    bgHex: '#EAF4F1',
-    borderHex: '#BCDAD0',
-    iconHex: '#1B6B58',
+    bgHex: '#EBF4FF',
+    borderHex: '#C2DCFF',
+    iconHex: '#0052CC',
   },
   GENERAL_OTC: {
     type: 'GENERAL_OTC',
     label: 'Over-the-Counter',
     iconName: 'plus-circle',
-    bgHex: '#F6F4E8',
-    borderHex: '#DDD7B8',
-    iconHex: '#6E611E',
+    bgHex: '#F0F4F8',
+    borderHex: '#CBD5E1',
+    iconHex: '#334155',
   },
 };
 

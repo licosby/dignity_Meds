@@ -208,10 +208,10 @@ export function BackendMedicationSetupPanel({
     <section
       aria-label="Caregiver and clinician medication setup"
       data-testid="backend-medication-setup"
-      className="h-full bg-white rounded-2xl border border-[#E3E0D7] p-4 flex flex-col justify-between gap-3 overflow-hidden"
+      className="h-full bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-4 flex flex-col justify-between gap-3 overflow-hidden"
     >
       {/* Top Header + Live Visual Icon Preview */}
-      <div className="flex items-center justify-between gap-4 pb-2.5 border-b border-[#ECEAE2] shrink-0">
+      <div className="flex items-center justify-between gap-4 pb-2.5 border-b border-[#E2E8F0] shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <MedicationTypeAvatar
             name={previewName}
@@ -220,11 +220,11 @@ export function BackendMedicationSetupPanel({
             size="md"
           />
           <div className="min-w-0">
-            <h2 className="font-display text-xl font-semibold text-[#192321] flex items-center gap-2 leading-tight">
-              <ShieldCheck className="w-4 h-4 text-[#1B6B58] shrink-0" aria-hidden="true" />
+            <h2 className="font-display text-xl font-bold text-[#0A2540] flex items-center gap-2 leading-tight">
+              <ShieldCheck className="w-4 h-4 text-[#0052CC] shrink-0" aria-hidden="true" />
               Caregiver &amp; Clinician Medication Setup
             </h2>
-            <p className="text-xs text-[#52605C] mt-0.5 truncate">
+            <p className="text-xs text-[#475569] mt-0.5 truncate">
               Select an Rx or OTC medication from the backend formulary dropdown, apply a paired
               regimen, or enter a custom dose manually.
             </p>
@@ -234,16 +234,16 @@ export function BackendMedicationSetupPanel({
         {statusMessage && (
           <div
             aria-live="polite"
-            className="rounded-xl bg-[#EEF6F3] border border-[#C6E0D6] px-3 py-1.5 flex items-center gap-2 text-[#124A3D] max-w-md shrink-0"
+            className="rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] px-3 py-1.5 flex items-center gap-2 text-[#065F46] max-w-md shrink-0"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#1B6B58] shrink-0" aria-hidden="true" />
-            <p className="text-xs font-semibold truncate">{statusMessage}</p>
+            <CheckCircle2 className="w-4 h-4 text-[#0E8345] shrink-0" aria-hidden="true" />
+            <p className="text-xs font-bold truncate">{statusMessage}</p>
           </div>
         )}
         {formError && (
           <p
             role="alert"
-            className="rounded-xl bg-[#FDF5F5] border border-[#F0D5D5] px-3 py-1.5 text-xs font-semibold text-[#991B1B] shrink-0"
+            className="rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] px-3 py-1.5 text-xs font-bold text-[#DC2626] shrink-0"
           >
             {formError}
           </p>
@@ -253,13 +253,13 @@ export function BackendMedicationSetupPanel({
       {/* Primary Medication Dropdown Form */}
       <form onSubmit={handleSubmit} className="space-y-2.5 flex-1 min-h-0 flex flex-col justify-center">
         <div className="grid grid-cols-12 gap-3">
-          <label className="col-span-6 text-xs font-semibold text-[#192321]">
+          <label className="col-span-6 text-xs font-bold text-[#0F172A]">
             Medication (Rx &amp; OTC Formulary)
             <select
               aria-label="Medication Formulary Dropdown"
               value={selectedDrugId}
               onChange={(e) => handleSelectDrugChange(e.target.value)}
-              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] border border-[#CFCAC0] text-sm text-[#192321] focus:outline-2 focus:outline-[#1B6B58]"
+              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
             >
               <optgroup label="Prescription Medications (Rx)">
                 {rxDrugs.map((drug) => (
@@ -284,13 +284,13 @@ export function BackendMedicationSetupPanel({
           </label>
 
           {!isManualDrug && selectedDrug ? (
-            <label className="col-span-3 text-xs font-semibold text-[#192321]">
+            <label className="col-span-3 text-xs font-bold text-[#0F172A]">
               Dose / Strength
               <select
                 aria-label="Dose Strength Dropdown"
                 value={selectedDoseOption}
                 onChange={(e) => setSelectedDoseOption(e.target.value)}
-                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CFCAC0] text-sm font-mono text-[#192321]"
+                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm font-mono text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
               >
                 {selectedDrug.commonStrengths.map((str) => (
                   <option key={str} value={str}>
@@ -301,24 +301,24 @@ export function BackendMedicationSetupPanel({
               </select>
             </label>
           ) : (
-            <label className="col-span-3 text-xs font-semibold text-[#192321]">
+            <label className="col-span-3 text-xs font-bold text-[#0F172A]">
               Custom Medication Name *
               <input
                 type="text"
                 value={manualName}
                 onChange={(e) => setManualName(e.target.value)}
                 placeholder="e.g., Potassium Chloride"
-                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] border border-[#CFCAC0] text-sm text-[#192321]"
+                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A]"
               />
             </label>
           )}
 
-          <label className="col-span-3 text-xs font-semibold text-[#192321]">
+          <label className="col-span-3 text-xs font-bold text-[#0F172A]">
             Schedule Type
             <select
               value={regimenType}
               onChange={(e) => setRegimenType(e.target.value as 'SCHEDULED' | 'PRN')}
-              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CFCAC0] text-sm text-[#192321]"
+              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm text-[#0F172A]"
             >
               <option value="SCHEDULED">Scheduled Daily</option>
               <option value="PRN">As-Needed (PRN)</option>
@@ -326,26 +326,26 @@ export function BackendMedicationSetupPanel({
           </label>
         </div>
 
-        {/* Conditional Manual Dose Row OR Pairing Context Note (mutually compact) */}
+        {/* Conditional Manual Dose Row OR Pairing Context Note */}
         {isManualDrug || selectedDoseOption === CUSTOM_DOSE_VALUE ? (
-          <div className="grid grid-cols-12 gap-3 rounded-xl bg-[#FAF9F5] border border-[#E3E0D7] px-3 py-2">
-            <label className="col-span-7 text-xs font-semibold text-[#192321]">
+          <div className="grid grid-cols-12 gap-3 rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] px-3 py-2">
+            <label className="col-span-7 text-xs font-bold text-[#0F172A]">
               Manual Dose / Strength *
               <input
                 type="text"
                 value={customDoseText}
                 onChange={(e) => setCustomDoseText(e.target.value)}
                 placeholder="e.g., 10mEq, 15mg, or 2 tablets"
-                className="mt-1 w-full min-h-[40px] px-3 rounded-lg bg-white border border-[#CFCAC0] text-sm text-[#192321]"
+                className="mt-1 w-full min-h-[40px] px-3 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0F172A]"
               />
             </label>
             {isManualDrug && (
-              <label className="col-span-5 text-xs font-semibold text-[#192321]">
+              <label className="col-span-5 text-xs font-bold text-[#0F172A]">
                 Category
                 <select
                   value={manualDrugType}
                   onChange={(e) => setManualDrugType(e.target.value as DrugCategoryType)}
-                  className="mt-1 w-full min-h-[40px] px-3 rounded-lg bg-white border border-[#CFCAC0] text-sm text-[#192321]"
+                  className="mt-1 w-full min-h-[40px] px-3 rounded-lg bg-white border border-[#CBD5E1] text-sm text-[#0F172A]"
                 >
                   <option value="RX">Prescription (Rx)</option>
                   <option value="OTC">Over-the-Counter (OTC)</option>
@@ -356,8 +356,8 @@ export function BackendMedicationSetupPanel({
         ) : (
           selectedDrug &&
           selectedDrug.commonlyPairedWith.length > 0 && (
-            <div className="rounded-xl bg-[#F8F7F3] border border-[#E6E3DA] px-3.5 py-2 text-xs text-[#3E4946] truncate">
-              <span className="font-semibold text-[#192321]">Commonly paired with: </span>
+            <div className="rounded-xl bg-[#EBF4FF] border border-[#C2DCFF] px-3.5 py-2 text-xs text-[#004085] truncate">
+              <span className="font-bold text-[#0A2540]">Commonly paired with: </span>
               {selectedDrug.commonlyPairedWith.join(' · ')}
             </div>
           )
@@ -366,12 +366,12 @@ export function BackendMedicationSetupPanel({
         {/* Timing, Food Rule, Skip Risk & Monthly Count */}
         <div className="grid grid-cols-4 gap-3">
           {regimenType === 'SCHEDULED' ? (
-            <label className="text-xs font-semibold text-[#192321]">
+            <label className="text-xs font-bold text-[#0F172A]">
               Release Time
               <select
                 value={timeMinutes}
                 onChange={(e) => setTimeMinutes(Number(e.target.value))}
-                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CFCAC0] text-sm text-[#192321]"
+                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm text-[#0F172A]"
               >
                 {TIME_PRESETS.map((p) => (
                   <option key={p.minutes} value={p.minutes}>
@@ -381,7 +381,7 @@ export function BackendMedicationSetupPanel({
               </select>
             </label>
           ) : (
-            <label className="text-xs font-semibold text-[#192321]">
+            <label className="text-xs font-bold text-[#0F172A]">
               Safe Interval (Hours)
               <input
                 type="number"
@@ -389,19 +389,19 @@ export function BackendMedicationSetupPanel({
                 max={24}
                 value={prnIntervalHours}
                 onChange={(e) => setPrnIntervalHours(Number(e.target.value))}
-                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CFCAC0] text-sm font-mono text-[#192321]"
+                className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm font-mono text-[#0F172A]"
               />
             </label>
           )}
 
-          <label className="text-xs font-semibold text-[#192321]">
+          <label className="text-xs font-bold text-[#0F172A]">
             Food Guidance
             <select
               value={foodRule}
               onChange={(e) =>
                 setFoodRule(e.target.value as ScheduledMedication['foodRule'])
               }
-              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CFCAC0] text-sm text-[#192321]"
+              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm text-[#0F172A]"
             >
               <option value="Take with Food">Take with Food</option>
               <option value="Empty Stomach">Empty Stomach</option>
@@ -409,12 +409,12 @@ export function BackendMedicationSetupPanel({
             </select>
           </label>
 
-          <label className="text-xs font-semibold text-[#192321]">
+          <label className="text-xs font-bold text-[#0F172A]">
             Skip-Risk Level
             <select
               value={skipRisk}
               onChange={(e) => setSkipRisk(e.target.value as SkipRiskLevel)}
-              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CFCAC0] text-sm text-[#192321]"
+              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm text-[#0F172A]"
             >
               <option value="LOW">Low Priority</option>
               <option value="MODERATE">Moderate Priority</option>
@@ -422,7 +422,7 @@ export function BackendMedicationSetupPanel({
             </select>
           </label>
 
-          <label className="text-xs font-semibold text-[#192321]">
+          <label className="text-xs font-bold text-[#0F172A]">
             Monthly Doses Loaded
             <input
               type="number"
@@ -432,14 +432,14 @@ export function BackendMedicationSetupPanel({
               onChange={(e) =>
                 setMonthlyDoses(Math.max(1, Math.min(30, Number(e.target.value) || 1)))
               }
-              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CFCAC0] text-sm font-mono text-[#192321]"
+              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-white border border-[#CBD5E1] text-sm font-mono text-[#0F172A]"
             />
           </label>
         </div>
 
         {/* Patient Note + Primary Add CTA */}
         <div className="flex items-end justify-between gap-3">
-          <label className="flex-1 text-xs font-semibold text-[#192321]">
+          <label className="flex-1 text-xs font-bold text-[#0F172A]">
             Plain-Language Note for Patient (Optional)
             <input
               type="text"
@@ -449,13 +449,13 @@ export function BackendMedicationSetupPanel({
                 selectedDrug?.whyTakeIt ??
                 'e.g., Supports healthy heart rhythm and balance.'
               }
-              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] border border-[#CFCAC0] text-sm text-[#192321]"
+              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A]"
             />
           </label>
 
           <button
             type="submit"
-            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-sm font-semibold whitespace-nowrap shrink-0"
+            className="btn-clinical-primary min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2 rounded-xl text-sm font-bold whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             Add Medication to Schedule
@@ -464,18 +464,18 @@ export function BackendMedicationSetupPanel({
       </form>
 
       {/* Secondary Quick-Select Dropdown for Commonly Paired Regimens */}
-      <div className="pt-2.5 border-t border-[#ECEAE2] flex items-end justify-between gap-3 shrink-0">
+      <div className="pt-2.5 border-t border-[#E2E8F0] flex items-end justify-between gap-3 shrink-0">
         <div className="flex-1 min-w-0">
-          <label className="block text-xs font-semibold text-[#192321]">
+          <label className="block text-xs font-bold text-[#0F172A]">
             <span className="inline-flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-[#1B6B58]" aria-hidden="true" />
+              <Layers className="w-3.5 h-3.5 text-[#0052CC]" aria-hidden="true" />
               Or Select a Commonly Paired Regimen
             </span>
             <select
               aria-label="Commonly Paired Regimen Dropdown"
               value={selectedPairingId}
               onChange={(e) => setSelectedPairingId(e.target.value)}
-              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#FAF9F5] border border-[#CFCAC0] text-sm text-[#192321]"
+              className="mt-1 w-full min-h-[44px] px-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A]"
             >
               {COMMON_MEDICATION_PAIRINGS.map((pair) => (
                 <option key={pair.id} value={pair.id}>
@@ -485,7 +485,7 @@ export function BackendMedicationSetupPanel({
             </select>
           </label>
           {selectedPairing && (
-            <p className="text-[11px] text-[#52605C] mt-1 truncate">
+            <p className="text-[11px] text-[#475569] mt-1 truncate">
               {selectedPairing.clinicalContext}
             </p>
           )}
@@ -494,7 +494,7 @@ export function BackendMedicationSetupPanel({
         <button
           type="button"
           onClick={handleApplyPairing}
-          className="min-h-[44px] px-4 py-2 rounded-xl border border-[#1B6B58] bg-white hover:bg-[#EEF6F3] text-[#1B6B58] text-sm font-semibold whitespace-nowrap shrink-0"
+          className="btn-clinical-secondary min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap shrink-0"
         >
           Add Paired Regimen
         </button>

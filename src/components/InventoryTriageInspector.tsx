@@ -8,7 +8,6 @@ import {
   Send,
   ShieldCheck,
   X,
-  Zap,
 } from 'lucide-react';
 import { getLocalizedCopy } from '../engine/i18n';
 import { HmiState, PharmacyPartner } from '../engine/types';
@@ -168,36 +167,36 @@ export function InventoryTriageInspector({
           role="status"
           aria-live="polite"
           data-testid="refill-dispatch-toast"
-          className="shrink-0 rounded-xl bg-[#0D1117] border border-[#3FB950] px-4 py-2.5 flex items-center justify-between gap-3 text-[#F0F6FC]"
+          className="shrink-0 rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] px-4 py-2.5 flex items-center justify-between gap-3 text-[#065F46] shadow-xs"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <CheckCircle2 className="w-4 h-4 text-[#3FB950] shrink-0" aria-hidden="true" />
-            <p className="text-xs font-semibold leading-snug">{refillToast}</p>
+            <CheckCircle2 className="w-4 h-4 text-[#0E8345] shrink-0" aria-hidden="true" />
+            <p className="text-xs font-bold leading-snug">{refillToast}</p>
           </div>
           <button
             type="button"
             aria-label="Dismiss refill confirmation"
             onClick={() => setRefillToast(null)}
-            className="w-7 h-7 rounded-lg bg-[#161B22] hover:bg-[#21262D] text-[#8B949E] hover:text-[#F0F6FC] flex items-center justify-center shrink-0"
+            className="w-7 h-7 rounded-lg bg-white/80 hover:bg-white text-[#065F46] flex items-center justify-center shrink-0 border border-[#A7F3D0]"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       )}
 
-      {/* Side-by-Side 5-Col / 7-Col High-Contrast Dark Split-Pane */}
+      {/* Side-by-Side 5-Col / 7-Col Crisp White Clinical Split-Pane */}
       <div className="flex-1 min-h-0 grid grid-cols-12 gap-3.5 overflow-hidden">
         {/* LEFT PANE (5 Columns): Medication Triage List sorted by urgency */}
         <section
           aria-label="Medication Triage List"
           data-testid="triage-list-pane"
-          className="col-span-5 bg-[#161B22] rounded-2xl border border-[#30363D] p-3.5 flex flex-col gap-2.5 min-h-0 overflow-hidden text-[#F0F6FC]"
+          className="col-span-5 bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-3.5 flex flex-col gap-2.5 min-h-0 overflow-hidden"
         >
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#30363D] shrink-0">
-            <h2 className="text-sm font-semibold text-[#F0F6FC]">
+          <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E2E8F0] shrink-0">
+            <h2 className="text-sm font-bold text-[#0A2540]">
               {copy.inventory.triageListTitle}
             </h2>
-            <span className="text-[11px] font-mono text-[#8B949E]">
+            <span className="text-[11px] font-mono font-medium text-[#64748B]">
               Sorted by stock urgency
             </span>
           </div>
@@ -209,17 +208,17 @@ export function InventoryTriageInspector({
 
               const badgeStyle =
                 item.statusTone === 'URGENT'
-                  ? 'bg-[#D29922]/15 border-[#D29922] text-[#F0F6FC]'
+                  ? 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]'
                   : item.statusTone === 'PRN'
-                    ? 'bg-[#388BFD]/15 border-[#388BFD] text-[#F0F6FC]'
-                    : 'bg-[#238636]/20 border-[#3FB950] text-[#F0F6FC]';
+                    ? 'bg-[#EBF4FF] border-[#C2DCFF] text-[#004085]'
+                    : 'bg-[#E8F5E9] border-[#A7F3D0] text-[#0E8345]';
 
               const barFill =
                 item.statusTone === 'URGENT'
-                  ? 'bg-[#D29922]'
+                  ? 'bg-[#D97706]'
                   : item.statusTone === 'PRN'
-                    ? 'bg-[#388BFD]'
-                    : 'bg-[#3FB950]';
+                    ? 'bg-[#00A3E0]'
+                    : 'bg-[#0E8345]';
 
               return (
                 <button
@@ -228,10 +227,10 @@ export function InventoryTriageInspector({
                   data-testid={`triage-item-${item.id}`}
                   aria-pressed={isSelected}
                   onClick={() => setSelectedId(item.id)}
-                  className={`w-full text-left rounded-xl p-3 border transition-all duration-150 flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-[#388BFD] ${
+                  className={`w-full text-left rounded-xl p-3 border transition-all duration-150 flex flex-col gap-2 focus-visible:outline-2 focus-visible:outline-[#0052CC] ${
                     isSelected
-                      ? 'bg-[#0D1117] border-2 border-[#388BFD] shadow-[0_0_0_1px_rgba(56,139,253,0.35)]'
-                      : 'bg-[#0D1117]/60 hover:bg-[#0D1117] border-[#30363D]'
+                      ? 'bg-[#EBF4FF] border-2 border-[#0052CC] shadow-xs'
+                      : 'bg-[#F8FAFC] hover:bg-[#F0F4F8] border-[#D8E2EC]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -242,10 +241,10 @@ export function InventoryTriageInspector({
                         size="sm"
                       />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#F0F6FC] truncate leading-tight">
+                        <p className="text-sm font-bold text-[#0F172A] truncate leading-tight">
                           {item.fullName}
                         </p>
-                        <p className="text-[11px] text-[#8B949E] mt-0.5">
+                        <p className="text-[11px] font-medium text-[#475569] mt-0.5">
                           {item.statusTone === 'PRN'
                             ? 'PRN As-Needed Stock'
                             : item.statusTone === 'URGENT'
@@ -256,16 +255,16 @@ export function InventoryTriageInspector({
                     </div>
 
                     <span
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-semibold whitespace-nowrap shrink-0 ${badgeStyle}`}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-[11px] font-bold whitespace-nowrap shrink-0 ${badgeStyle}`}
                     >
                       {item.statusTone === 'URGENT' && (
-                        <AlertTriangle className="w-3 h-3 text-[#D29922]" aria-hidden="true" />
+                        <AlertTriangle className="w-3 h-3 text-[#D97706]" aria-hidden="true" />
                       )}
                       {item.statusTone === 'AMPLE' && (
-                        <CheckCircle2 className="w-3 h-3 text-[#3FB950]" aria-hidden="true" />
+                        <CheckCircle2 className="w-3 h-3 text-[#0E8345]" aria-hidden="true" />
                       )}
                       {item.statusTone === 'PRN' && (
-                        <Info className="w-3 h-3 text-[#388BFD]" aria-hidden="true" />
+                        <Info className="w-3 h-3 text-[#0052CC]" aria-hidden="true" />
                       )}
                       <span>{item.statusBadgeText}</span>
                     </span>
@@ -273,13 +272,13 @@ export function InventoryTriageInspector({
 
                   {/* Micro-progress bar */}
                   <div className="flex items-center gap-2.5">
-                    <div className="flex-1 h-2 rounded-full bg-[#21262D] overflow-hidden">
+                    <div className="flex-1 h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${barFill}`}
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <span className="font-mono text-[11px] font-semibold text-[#C9D1D9] tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] font-bold text-[#334155] tabular-nums shrink-0">
                       {item.dosesRemaining}/{item.maxCapacity}
                     </span>
                   </div>
@@ -294,10 +293,10 @@ export function InventoryTriageInspector({
           key={selectedItem.id}
           aria-label="Clinical and Refill Inspector"
           data-testid="triage-inspector-pane"
-          className="col-span-7 bg-[#161B22] rounded-2xl border border-[#30363D] p-4 flex flex-col justify-between gap-3 min-h-0 overflow-hidden text-[#F0F6FC] transition-all duration-150"
+          className="col-span-7 bg-white rounded-2xl border border-[#D8E2EC] shadow-md p-4 flex flex-col justify-between gap-3 min-h-0 overflow-hidden transition-all duration-150"
         >
           {/* Inspector Header */}
-          <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-[#30363D] shrink-0">
+          <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-[#E2E8F0] shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <MedicationTypeAvatar
                 name={selectedItem.name}
@@ -307,11 +306,11 @@ export function InventoryTriageInspector({
               <div className="min-w-0">
                 <h2
                   data-testid="inspector-clinical-header"
-                  className="font-display text-xl font-semibold text-[#F0F6FC] truncate leading-tight"
+                  className="font-display text-xl font-bold text-[#0A2540] truncate leading-tight"
                 >
                   {copy.inventory.clinicalRecordPrefix} {selectedItem.fullName}
                 </h2>
-                <p className="text-xs text-[#8B949E] mt-0.5">
+                <p className="text-xs font-medium text-[#475569] mt-0.5">
                   {selectedItem.dosesRemaining} of {selectedItem.maxCapacity} doses loaded ·{' '}
                   {selectedItem.drugType}
                 </p>
@@ -319,51 +318,53 @@ export function InventoryTriageInspector({
             </div>
 
             <span
-              className={`px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap shrink-0 ${
+              className={`px-3 py-1 rounded-full text-xs font-bold border whitespace-nowrap shrink-0 ${
                 selectedItem.isLowStock
-                  ? 'bg-[#D29922]/15 border-[#D29922] text-[#F0F6FC]'
-                  : 'bg-[#238636]/20 border-[#3FB950] text-[#F0F6FC]'
+                  ? 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]'
+                  : selectedItem.statusTone === 'PRN'
+                    ? 'bg-[#EBF4FF] border-[#C2DCFF] text-[#004085]'
+                    : 'bg-[#E8F5E9] border-[#A7F3D0] text-[#0E8345]'
               }`}
             >
               {selectedItem.statusBadgeText}
             </span>
           </div>
 
-          {/* 3 Structured Clinical Data Modules (internally scrollable if needed) */}
+          {/* 3 Structured Clinical Data Modules */}
           <div className="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-0.5">
             {/* Module 1: Prescribing Clinician & Verification */}
-            <div className="rounded-xl bg-[#0D1117] border border-[#30363D] p-3.5 space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#388BFD]">
+            <div className="rounded-xl bg-[#F8FAFC] border border-[#D8E2EC] p-3.5 space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0052CC]">
                 <ClipboardCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{copy.inventory.clinicianModuleTitle}</span>
               </div>
-              <p className="text-sm font-semibold text-[#F0F6FC] leading-snug">
+              <p className="text-sm font-bold text-[#0F172A] leading-snug">
                 Prescribed by: {selectedItem.prescriber}
               </p>
-              <p className="text-xs text-[#C9D1D9] font-mono">{selectedItem.lastRenewalAndRx}</p>
-              <p className="text-xs text-[#8B949E] font-mono">{selectedItem.ndcAndSlot}</p>
+              <p className="text-xs text-[#334155] font-mono">{selectedItem.lastRenewalAndRx}</p>
+              <p className="text-xs text-[#64748B] font-mono">{selectedItem.ndcAndSlot}</p>
             </div>
 
             {/* Module 2: Safety & Administration Rules */}
-            <div className="rounded-xl bg-[#0D1117] border border-[#30363D] p-3.5 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#3FB950]">
+            <div className="rounded-xl bg-[#F8FAFC] border border-[#D8E2EC] p-3.5 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0E8345]">
                 <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{copy.inventory.safetyModuleTitle}</span>
               </div>
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="rounded-lg bg-[#161B22] border border-[#30363D] p-2.5 space-y-0.5">
-                  <span className="block text-[11px] font-semibold text-[#8B949E]">
+                <div className="rounded-lg bg-white border border-[#D8E2EC] p-2.5 space-y-0.5">
+                  <span className="block text-[11px] font-bold text-[#475569]">
                     {copy.inventory.foodRequirementLabel}
                   </span>
-                  <p className="text-[#F0F6FC] leading-snug font-medium">
+                  <p className="text-[#0F172A] leading-snug font-medium">
                     {selectedItem.foodRequirement}
                   </p>
                 </div>
-                <div className="rounded-lg bg-[#161B22] border border-[#30363D] p-2.5 space-y-0.5">
-                  <span className="block text-[11px] font-semibold text-[#8B949E]">
+                <div className="rounded-lg bg-white border border-[#D8E2EC] p-2.5 space-y-0.5">
+                  <span className="block text-[11px] font-bold text-[#475569]">
                     {copy.inventory.interactionsLabel}
                   </span>
-                  <p className="text-[#F0F6FC] leading-snug font-medium">
+                  <p className="text-[#0F172A] leading-snug font-medium">
                     {selectedItem.interactionWarning}
                   </p>
                 </div>
@@ -371,13 +372,13 @@ export function InventoryTriageInspector({
             </div>
 
             {/* Module 3: Direct Action Fulfillment Bar */}
-            <div className="rounded-xl bg-[#0D1117] border border-[#30363D] p-3.5 space-y-2.5">
+            <div className="rounded-xl bg-[#F8FAFC] border border-[#D8E2EC] p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#D29922]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#D97706]">
                   {copy.inventory.fulfillmentModuleTitle}
                 </span>
                 {isRenewalSent && (
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#3FB950]">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0E8345]">
                     <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                     Renewal message sent to Dr. Vance
                   </span>
@@ -389,9 +390,9 @@ export function InventoryTriageInspector({
                   isDispatched ? (
                     <div
                       data-testid="refill-dispatched-badge"
-                      className="min-h-[46px] px-4 py-2 rounded-xl bg-[#238636]/20 border border-[#3FB950] text-[#F0F6FC] text-xs font-semibold inline-flex items-center gap-2"
+                      className="min-h-[46px] px-4 py-2 rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] text-[#0E8345] text-xs font-bold inline-flex items-center gap-2"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#3FB950]" aria-hidden="true" />
+                      <CheckCircle2 className="w-4 h-4 text-[#0E8345]" aria-hidden="true" />
                       <span>Refill Order #8841 Dispatched · Walgreens #4012</span>
                     </div>
                   ) : (
@@ -399,9 +400,8 @@ export function InventoryTriageInspector({
                       type="button"
                       data-testid="one-tap-refill-dispatch-btn"
                       onClick={handleDispatchRefill}
-                      className="min-h-[46px] px-4 py-2 rounded-xl bg-[#388BFD] hover:bg-[#58A6FF] active:scale-[0.99] text-[#0D1117] text-xs font-bold inline-flex items-center gap-2 transition-all"
+                      className="btn-clinical-primary min-h-[46px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2"
                     >
-                      <Zap className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{copy.inventory.refillDispatchCta}</span>
                     </button>
                   )
@@ -410,9 +410,8 @@ export function InventoryTriageInspector({
                     type="button"
                     data-testid="one-tap-refill-dispatch-btn"
                     onClick={handleDispatchRefill}
-                    className="min-h-[46px] px-4 py-2 rounded-xl bg-[#21262D] hover:bg-[#30363D] border border-[#388BFD] text-[#F0F6FC] text-xs font-semibold inline-flex items-center gap-2 transition-all"
+                    className="btn-clinical-primary min-h-[46px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2"
                   >
-                    <Zap className="w-4 h-4 text-[#388BFD] shrink-0" aria-hidden="true" />
                     <span>{copy.inventory.refillDispatchCta}</span>
                   </button>
                 )}
@@ -421,9 +420,9 @@ export function InventoryTriageInspector({
                   type="button"
                   data-testid="message-dr-vance-btn"
                   onClick={handleOpenRenewalDialog}
-                  className="min-h-[46px] px-4 py-2 rounded-xl bg-[#161B22] hover:bg-[#21262D] border border-[#484F58] hover:border-[#F0F6FC] text-[#F0F6FC] text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+                  className="btn-clinical-secondary min-h-[46px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#388BFD] shrink-0" aria-hidden="true" />
+                  <MessageSquare className="w-4 h-4 text-[#0052CC] shrink-0" aria-hidden="true" />
                   <span>{copy.inventory.messageDoctorCta}</span>
                 </button>
               </div>
@@ -440,21 +439,21 @@ export function InventoryTriageInspector({
           aria-labelledby="dr-vance-renewal-title"
           data-testid="dr-vance-renewal-dialog"
           onClick={() => setRenewalDialogOpen(false)}
-          className="absolute inset-0 z-30 bg-[#0D1117]/75 backdrop-blur-[1px] flex items-center justify-center p-4"
+          className="absolute inset-0 z-30 bg-[#0A2540]/55 backdrop-blur-[1px] flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl bg-[#161B22] border border-[#388BFD] p-5 text-[#F0F6FC] shadow-2xl space-y-3.5"
+            className="w-full max-w-lg rounded-2xl bg-white border border-[#D8E2EC] text-[#0F172A] shadow-2xl overflow-hidden"
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="bg-[#0A2540] px-5 py-3.5 border-b-2 border-[#00A3E0] flex items-start justify-between gap-3">
               <div>
                 <h3
                   id="dr-vance-renewal-title"
-                  className="font-display text-lg font-semibold text-[#F0F6FC]"
+                  className="font-display text-lg font-bold text-white"
                 >
                   Message Dr. Sarah Vance, MD for Renewal
                 </h3>
-                <p className="text-xs text-[#8B949E] mt-0.5">
+                <p className="text-xs text-[#CBD5E1] mt-0.5">
                   Encrypted Epic MyChart Clinician Inbox · {selectedItem.fullName}
                 </p>
               </div>
@@ -462,37 +461,39 @@ export function InventoryTriageInspector({
                 type="button"
                 aria-label="Close renewal dialog"
                 onClick={() => setRenewalDialogOpen(false)}
-                className="w-8 h-8 rounded-lg bg-[#21262D] hover:bg-[#30363D] text-[#F0F6FC] flex items-center justify-center"
+                className="w-8 h-8 rounded-lg bg-white/12 hover:bg-white/22 text-white flex items-center justify-center border border-white/25"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <textarea
-              rows={3}
-              aria-label="Renewal message to Dr. Sarah Vance"
-              value={renewalNote}
-              onChange={(e) => setRenewalNote(e.target.value)}
-              className="w-full rounded-xl bg-[#0D1117] border border-[#30363D] p-3 text-xs text-[#F0F6FC] focus:outline-2 focus:outline-[#388BFD]"
-            />
+            <div className="p-5 space-y-3.5">
+              <textarea
+                rows={3}
+                aria-label="Renewal message to Dr. Sarah Vance"
+                value={renewalNote}
+                onChange={(e) => setRenewalNote(e.target.value)}
+                className="w-full rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] p-3 text-xs text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
+              />
 
-            <div className="flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setRenewalDialogOpen(false)}
-                className="min-h-[42px] px-4 py-2 rounded-xl bg-[#21262D] hover:bg-[#30363D] text-[#F0F6FC] text-xs font-semibold"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                data-testid="confirm-dr-vance-msg-btn"
-                onClick={handleConfirmRenewal}
-                className="min-h-[42px] px-4 py-2 rounded-xl bg-[#388BFD] hover:bg-[#58A6FF] text-[#0D1117] text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                Send Renewal Request
-              </button>
+              <div className="flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setRenewalDialogOpen(false)}
+                  className="min-h-[42px] px-4 py-2 rounded-xl bg-[#F0F4F8] hover:bg-[#E2EBF4] border border-[#D8E2EC] text-[#334155] text-xs font-bold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  data-testid="confirm-dr-vance-msg-btn"
+                  onClick={handleConfirmRenewal}
+                  className="btn-clinical-primary min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                  Send Renewal Request
+                </button>
+              </div>
             </div>
           </div>
         </div>

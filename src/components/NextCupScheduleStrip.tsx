@@ -18,8 +18,8 @@ function MiniCupGraphic({
   completed: boolean;
 }) {
   const visibleMeds = meds.slice(0, 4);
-  const strokeColor = highlighted ? '#1B6B58' : completed ? '#7EA698' : '#A9A497';
-  const fillColor = highlighted ? '#FFFFFF' : completed ? '#F4F8F6' : '#FAF9F5';
+  const strokeColor = highlighted ? '#0052CC' : completed ? '#0E8345' : '#94A3B8';
+  const fillColor = highlighted ? '#FFFFFF' : completed ? '#E8F5E9' : '#F8FAFC';
 
   return (
     <svg
@@ -43,7 +43,7 @@ function MiniCupGraphic({
         cy="9"
         rx="15"
         ry="3.2"
-        fill={highlighted ? '#E3F2EC' : '#F2F0E8'}
+        fill={highlighted ? '#EBF4FF' : completed ? '#D1FAE5' : '#E2E8F0'}
         stroke={strokeColor}
         strokeWidth="1.5"
       />
@@ -65,7 +65,7 @@ function MiniCupGraphic({
                 height="5.2"
                 rx="2.6"
                 fill={med.pillVisual.colorHex}
-                stroke="#757065"
+                stroke="#475569"
                 strokeWidth="1"
               />
             ) : med.pillVisual.shape === 'oval' ? (
@@ -75,7 +75,7 @@ function MiniCupGraphic({
                 rx="4.8"
                 ry="3.1"
                 fill={med.pillVisual.colorHex}
-                stroke="#757065"
+                stroke="#475569"
                 strokeWidth="1"
               />
             ) : (
@@ -84,7 +84,7 @@ function MiniCupGraphic({
                 cy={pos.cy}
                 r="3.8"
                 fill={med.pillVisual.colorHex}
-                stroke="#757065"
+                stroke="#475569"
                 strokeWidth="1"
               />
             )}
@@ -126,23 +126,23 @@ export function NextCupScheduleStrip({
     <section
       aria-label="Medications grouped by dispense time period"
       data-testid="home-cup-timeline"
-      className="bg-white rounded-2xl border border-[#E3E0D7] p-3.5 space-y-2.5 shrink-0"
+      className="bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-3.5 space-y-2.5 shrink-0"
     >
       {/* Hero Header Row with Single Primary Dispense CTA */}
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-baseline gap-3 min-w-0">
-          <h2 className="font-display text-xl font-semibold text-[#192321] whitespace-nowrap">
+          <h2 className="font-display text-xl font-bold text-[#0A2540] whitespace-nowrap">
             Today&apos;s Dispense Cups
           </h2>
-          <span className="text-xs text-[#52605C] truncate hidden sm:inline">
+          <span className="text-xs text-[#475569] truncate hidden sm:inline">
             Grouped by dispense time · Highlighted cup releases together next
           </span>
         </div>
 
         {nextCupGroup && (
           <div className="flex items-center gap-3 shrink-0" data-testid="next-scheduled-cup-callout">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#145344] font-mono tabular-nums whitespace-nowrap">
-              <CupSoda className="w-4 h-4 text-[#1B6B58]" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#004085] font-mono tabular-nums whitespace-nowrap">
+              <CupSoda className="w-4 h-4 text-[#0052CC]" aria-hidden="true" />
               Next Cup: {isNextCupTomorrow ? 'Tomorrow · ' : ''}
               {nextCupGroup.timeLabel} ({nextCupGroup.meds.length}{' '}
               {nextCupGroup.meds.length === 1 ? 'med' : 'meds'})
@@ -150,7 +150,7 @@ export function NextCupScheduleStrip({
             <button
               type="button"
               onClick={() => onSelectCup(nextCupGroup.meds[0].id)}
-              className="min-h-[42px] inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-sm font-semibold transition-colors whitespace-nowrap"
+              className="btn-clinical-primary min-h-[42px] inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-sm font-bold whitespace-nowrap"
             >
               {isNextCupDueNow
                 ? `Dispense ${nextCupGroup.timeLabel} Cup`
@@ -177,14 +177,14 @@ export function NextCupScheduleStrip({
               data-testid={`cup-group-${group.scheduledMinutes}`}
               data-next-cup={isNextCup ? 'true' : 'false'}
               onClick={() => onSelectCup(group.meds[0].id)}
-              className={`text-left rounded-xl p-2.5 transition-colors flex flex-col justify-between gap-1.5 focus-visible:outline-2 focus-visible:outline-[#1B6B58] ${
+              className={`text-left rounded-xl p-2.5 transition-colors flex flex-col justify-between gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0052CC] ${
                 isNextCup
-                  ? 'bg-[#EEF6F3] border-2 border-[#1B6B58]'
+                  ? 'bg-[#EBF4FF] border-2 border-[#0052CC] shadow-xs'
                   : isTaken
-                    ? 'bg-[#FAF9F5] border border-[#E3E0D7] hover:bg-[#F3F2EC]'
+                    ? 'bg-[#E8F5E9]/70 border border-[#A7F3D0] hover:bg-[#E8F5E9]'
                     : isMissed
-                      ? 'bg-[#FDF5F5] border border-[#E8C5C5] hover:bg-[#FAEDED]'
-                      : 'bg-white border border-[#E3E0D7] hover:bg-[#FAF9F5]'
+                      ? 'bg-[#FEE2E2] border border-[#FCA5A5] hover:bg-[#FECACA]/70'
+                      : 'bg-[#F8FAFC] border border-[#D8E2EC] hover:bg-[#F0F4F8]'
               }`}
             >
               <div className="space-y-1.5 w-full">
@@ -197,29 +197,29 @@ export function NextCupScheduleStrip({
                     />
                     <div className="min-w-0">
                       <span
-                        className={`block text-[10px] font-semibold uppercase tracking-wider truncate leading-tight ${
+                        className={`block text-[10px] font-bold uppercase tracking-wider truncate leading-tight ${
                           isNextCup
-                            ? 'text-[#145344]'
+                            ? 'text-[#0052CC]'
                             : isTaken
-                              ? 'text-[#1B6B58]'
+                              ? 'text-[#0E8345]'
                               : isMissed
-                                ? 'text-[#991B1B]'
-                                : 'text-[#6A7672]'
+                                ? 'text-[#DC2626]'
+                                : 'text-[#64748B]'
                         }`}
                       >
                         {isNextCup ? 'Next Scheduled Cup' : statusLabel}
                       </span>
                       <div className="flex items-baseline gap-1.5">
                         <span
-                          className={`font-mono text-sm font-semibold tabular-nums leading-tight ${
-                            isNextCup ? 'text-[#124A3D]' : 'text-[#192321]'
+                          className={`font-mono text-sm font-bold tabular-nums leading-tight ${
+                            isNextCup ? 'text-[#0A2540]' : 'text-[#0F172A]'
                           }`}
                         >
                           {group.timeLabel}
                         </span>
                         <span
                           className={`text-[11px] font-medium tabular-nums truncate ${
-                            isNextCup ? 'text-[#1E473D]' : 'text-[#52605C]'
+                            isNextCup ? 'text-[#004085]' : 'text-[#475569]'
                           }`}
                         >
                           · {group.meds.length}{' '}
@@ -230,11 +230,11 @@ export function NextCupScheduleStrip({
                   </div>
 
                   {isTaken ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1B6B58] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0E8345] shrink-0" aria-hidden="true" />
                   ) : (
                     <Clock
                       className={`w-3.5 h-3.5 shrink-0 ${
-                        isNextCup ? 'text-[#1B6B58]' : 'text-[#8C9692]'
+                        isNextCup ? 'text-[#0052CC]' : 'text-[#94A3B8]'
                       }`}
                       aria-hidden="true"
                     />
@@ -242,11 +242,11 @@ export function NextCupScheduleStrip({
                 </div>
 
                 {/* Color-Coded Graphical Medication Icons inside Each Grouped Cup */}
-                <ul className="space-y-1 pt-1 border-t border-[#DCD8CD]/70">
+                <ul className="space-y-1 pt-1 border-t border-[#D8E2EC]">
                   {group.meds.map((med) => (
                     <li
                       key={med.id}
-                      className="flex items-center gap-1.5 text-xs leading-tight text-[#192321]"
+                      className="flex items-center gap-1.5 text-xs leading-tight text-[#0F172A]"
                     >
                       <MedicationTypeAvatar
                         name={med.name}
@@ -254,7 +254,7 @@ export function NextCupScheduleStrip({
                         size="xs"
                       />
                       <span className="font-semibold truncate">{med.name}</span>
-                      <span className="text-[11px] font-mono text-[#52605C] shrink-0">
+                      <span className="text-[11px] font-mono text-[#475569] shrink-0">
                         {med.dose}
                       </span>
                     </li>

@@ -29,8 +29,8 @@ export function SkipRiskDialGraphic({
           title: 'Critical — Take on Schedule',
           shortLabel: 'CRITICAL',
           textColor: 'text-[#991B1B]',
-          badgeBg: 'bg-[#FDF5F5] border-[#F0D5D5]',
-          needleColor: '#B91C1C',
+          badgeBg: 'bg-[#FEE2E2]/70 border-[#FCA5A5]',
+          needleColor: '#DC2626',
           Icon: ShieldAlert,
         }
       : level === 'MODERATE'
@@ -38,16 +38,16 @@ export function SkipRiskDialGraphic({
             title: 'Moderate — Keep Consistent',
             shortLabel: 'MODERATE',
             textColor: 'text-[#92400E]',
-            badgeBg: 'bg-[#FDF9F0] border-[#EFE2C6]',
-            needleColor: '#B45309',
+            badgeBg: 'bg-[#FEF3C7]/80 border-[#FCD34D]',
+            needleColor: '#D97706',
             Icon: ShieldHalf,
           }
         : {
             title: 'Low — Safe to Resume Tomorrow',
             shortLabel: 'LOW',
-            textColor: 'text-[#145344]',
-            badgeBg: 'bg-[#F3F8F6] border-[#CFE3DB]',
-            needleColor: '#1B6B58',
+            textColor: 'text-[#0E8345]',
+            badgeBg: 'bg-[#E8F5E9] border-[#A7F3D0]',
+            needleColor: '#0E8345',
             Icon: ShieldCheck,
           };
 
@@ -64,10 +64,10 @@ export function SkipRiskDialGraphic({
       <path
         d="M 28 112 A 92 92 0 0 1 78 30"
         fill="none"
-        stroke="#1B6B58"
+        stroke="#0E8345"
         strokeWidth={level === 'LOW' ? '18' : '12'}
         strokeLinecap="round"
-        opacity={level === 'LOW' ? 1 : 0.35}
+        opacity={level === 'LOW' ? 1 : 0.3}
       />
       <path
         d="M 88 26 A 92 92 0 0 1 152 26"
@@ -75,22 +75,22 @@ export function SkipRiskDialGraphic({
         stroke="#D97706"
         strokeWidth={level === 'MODERATE' ? '18' : '12'}
         strokeLinecap="round"
-        opacity={level === 'MODERATE' ? 1 : 0.35}
+        opacity={level === 'MODERATE' ? 1 : 0.3}
       />
       <path
         d="M 162 30 A 92 92 0 0 1 212 112"
         fill="none"
-        stroke="#B91C1C"
+        stroke="#DC2626"
         strokeWidth={level === 'CRITICAL' ? '18' : '12'}
         strokeLinecap="round"
-        opacity={level === 'CRITICAL' ? 1 : 0.35}
+        opacity={level === 'CRITICAL' ? 1 : 0.3}
       />
       <text
         x="24"
         y="134"
         fontSize="13"
         fontWeight="600"
-        fill="#145344"
+        fill="#0E8345"
         fontFamily="Plus Jakarta Sans, sans-serif"
       >
         Low
@@ -112,7 +112,7 @@ export function SkipRiskDialGraphic({
         textAnchor="end"
         fontSize="13"
         fontWeight="600"
-        fill="#991B1B"
+        fill="#DC2626"
         fontFamily="Plus Jakarta Sans, sans-serif"
       >
         Critical
@@ -127,13 +127,12 @@ export function SkipRiskDialGraphic({
           strokeWidth="4.5"
           strokeLinecap="round"
         />
-        <circle cx="0" cy="0" r="8" fill="#192321" />
+        <circle cx="0" cy="0" r="8" fill="#0A2540" />
         <circle cx="0" cy="0" r="3.5" fill="#FFFFFF" />
       </g>
     </svg>
   );
 
-  // Compact horizontal card layout with generous even padding so gauge & explanation never clip
   if (compact) {
     return (
       <div
@@ -149,7 +148,7 @@ export function SkipRiskDialGraphic({
         >
           {gaugeSvg}
           <div
-            className={`inline-flex items-center gap-1 text-[11px] font-semibold mt-1 ${meta.textColor}`}
+            className={`inline-flex items-center gap-1 text-[11px] font-bold mt-1 ${meta.textColor}`}
           >
             <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{meta.shortLabel}</span>
@@ -163,7 +162,7 @@ export function SkipRiskDialGraphic({
               drugType={drugType}
               size="xs"
             />
-            <h3 className="font-display text-[15px] font-semibold text-[#192321] truncate leading-tight">
+            <h3 className="font-display text-[15px] font-bold text-[#0F172A] truncate leading-tight">
               {medicationName} {dose}
             </h3>
           </div>
@@ -172,7 +171,7 @@ export function SkipRiskDialGraphic({
             {meta.title}
           </p>
 
-          <p className="text-[11px] leading-snug text-[#25322F]">
+          <p className="text-[11px] leading-snug text-[#334155]">
             {explanation}
           </p>
         </div>
@@ -190,13 +189,13 @@ export function SkipRiskDialGraphic({
             size="md"
           />
           <div className="min-w-0">
-            <h3 className="font-display text-xl font-semibold text-[#192321] truncate">
+            <h3 className="font-display text-xl font-bold text-[#0F172A] truncate">
               {medicationName} {dose}
             </h3>
           </div>
         </div>
         <div
-          className={`inline-flex items-center gap-1 text-xs font-semibold shrink-0 ${meta.textColor}`}
+          className={`inline-flex items-center gap-1 text-xs font-bold shrink-0 ${meta.textColor}`}
         >
           <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           <span>{meta.shortLabel}</span>
@@ -212,17 +211,17 @@ export function SkipRiskDialGraphic({
         aria-valuenow={level === 'LOW' ? 1 : level === 'MODERATE' ? 2 : 3}
       >
         {gaugeSvg}
-        <p className={`text-base font-semibold mt-1 text-center ${meta.textColor}`}>
+        <p className={`text-base font-bold mt-1 text-center ${meta.textColor}`}>
           {meta.title}
         </p>
       </div>
 
-      <p className="text-[15px] leading-relaxed text-[#25322F]">{explanation}</p>
+      <p className="text-[15px] leading-relaxed text-[#334155]">{explanation}</p>
 
       {safeWindowEndLabel && (
-        <p className="text-xs font-medium text-[#52605C]">
+        <p className="text-xs font-medium text-[#475569]">
           Safe daily window: before{' '}
-          <span className="font-mono font-semibold">{safeWindowEndLabel}</span>
+          <span className="font-mono font-semibold text-[#0F172A]">{safeWindowEndLabel}</span>
         </p>
       )}
     </div>

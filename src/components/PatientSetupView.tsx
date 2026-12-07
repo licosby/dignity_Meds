@@ -89,31 +89,26 @@ export function PatientSetupView({
   const isGuardLocked =
     setup.elderCaregiverProtectionEnabled && setup.caregiverUnlockedBy === null;
 
-  // Login Setup Form State
   const [patientName, setPatientName] = useState(state.patientName);
   const [loginUsername, setLoginUsername] = useState(setup.loginUsername);
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState<string | null>(null);
   const [loginFeedback, setLoginFeedback] = useState<string | null>(null);
 
-  // Portal Connection Form State
   const [portalProvider, setPortalProvider] = useState<PortalProvider>(setup.portalProvider);
   const [portalAccount, setPortalAccount] = useState(setup.portalAccountLabel);
   const [portalError, setPortalError] = useState<string | null>(null);
 
-  // Right Column Upload Tab
   const [uploadTab, setUploadTab] = useState<UploadPaneTab>(
     setup.connectivityMode === 'CLOSED_LOOP' ? 'MANUAL' : 'MYCHART'
   );
 
-  // MyChart Digital Record Selection
   const [selectedMyChartKeys, setSelectedMyChartKeys] = useState<string[]>([
     'mychart-labs',
     'mychart-visit',
   ]);
   const [importFeedback, setImportFeedback] = useState<string | null>(null);
 
-  // Manual Record Upload / Notes Form
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [manualTitle, setManualTitle] = useState('');
   const [manualCategory, setManualCategory] = useState<MedicalRecordCategory>(
@@ -126,7 +121,6 @@ export function PatientSetupView({
   const [manualError, setManualError] = useState<string | null>(null);
   const [manualFeedback, setManualFeedback] = useState<string | null>(null);
 
-  // Caregiver / Medical Team PIN Verification Modal
   const [pendingAction, setPendingAction] = useState<PendingProtectedAction | null>(null);
   const [pinInput, setPinInput] = useState('');
   const [pinRoleHint, setPinRoleHint] = useState<'CAREGIVER' | 'MEDICAL_TEAM'>('CAREGIVER');
@@ -284,15 +278,15 @@ export function PatientSetupView({
       <div className="flex items-center justify-between gap-4 shrink-0">
         <div className="min-w-0">
           <div className="flex items-baseline gap-3">
-            <h1 className="font-display text-2xl lg:text-[26px] leading-tight font-semibold text-[#192321] whitespace-nowrap">
+            <h1 className="font-display text-2xl lg:text-[26px] leading-tight font-bold text-[#0A2540] whitespace-nowrap">
               Patient Setup &amp; Medical Records
             </h1>
             <span
               data-testid="connectivity-status-badge"
-              className={`text-xs font-semibold px-2.5 py-0.5 rounded-md border whitespace-nowrap ${
+              className={`text-xs font-bold px-2.5 py-0.5 rounded-md border whitespace-nowrap ${
                 setup.connectivityMode === 'CLOSED_LOOP'
-                  ? 'bg-[#F2F0E8] border-[#D4D0C5] text-[#3E4946]'
-                  : 'bg-[#EEF6F3] border-[#BBD9CE] text-[#145344]'
+                  ? 'bg-[#E2EBF4] border-[#CBD9E6] text-[#334155]'
+                  : 'bg-[#E8F5E9] border-[#A7F3D0] text-[#0E8345]'
               }`}
             >
               {setup.connectivityMode === 'CLOSED_LOOP'
@@ -300,7 +294,7 @@ export function PatientSetupView({
                 : `Portal Connected · ${setup.portalProvider}`}
             </span>
           </div>
-          <p className="text-xs text-[#52605C] mt-0.5 truncate">
+          <p className="text-xs text-[#475569] mt-0.5 truncate">
             Configure login, choose Closed-Loop or Doctor Portal (MyChart), upload records manually,
             and protect upload controls for elder care.
           </p>
@@ -312,14 +306,14 @@ export function PatientSetupView({
             setup.caregiverUnlockedBy ? (
               <div
                 data-testid="guardian-unlocked-banner"
-                className="flex items-center gap-2.5 rounded-xl bg-[#EEF6F3] border border-[#1B6B58] px-3 py-1.5"
+                className="flex items-center gap-2.5 rounded-xl bg-[#E8F5E9] border border-[#A7F3D0] px-3 py-1.5"
               >
-                <Unlock className="w-4 h-4 text-[#1B6B58] shrink-0" aria-hidden="true" />
+                <Unlock className="w-4 h-4 text-[#0E8345] shrink-0" aria-hidden="true" />
                 <div className="text-xs leading-tight">
-                  <p className="font-semibold text-[#124A3D]">
+                  <p className="font-bold text-[#065F46]">
                     Authorized: {setup.caregiverUnlockedBy.name}
                   </p>
-                  <p className="text-[11px] text-[#1B6B58]">
+                  <p className="text-[11px] text-[#0E8345]">
                     {setup.caregiverUnlockedBy.role === 'MEDICAL_TEAM'
                       ? 'Medical Team'
                       : 'Caregiver'}{' '}
@@ -329,7 +323,7 @@ export function PatientSetupView({
                 <button
                   type="button"
                   onClick={onLockGuard}
-                  className="min-h-[34px] px-3 py-1 rounded-lg bg-[#192321] hover:bg-[#2B3A37] text-white text-xs font-semibold whitespace-nowrap"
+                  className="min-h-[34px] px-3 py-1 rounded-lg bg-[#0A2540] hover:bg-[#13355A] text-white text-xs font-bold whitespace-nowrap"
                 >
                   Re-Lock Guard
                 </button>
@@ -344,9 +338,9 @@ export function PatientSetupView({
                     label: 'Unlock Caregiver & Medical Team Settings',
                   })
                 }
-                className="min-h-[42px] inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#FDF9F0] hover:bg-[#FBF2DC] border border-[#E5C17B] text-xs font-semibold text-[#78350F] transition-colors whitespace-nowrap"
+                className="min-h-[42px] inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-[#FEF3C7] hover:bg-[#FDE68A] border border-[#F59E0B] text-xs font-bold text-[#78350F] transition-colors whitespace-nowrap shadow-xs"
               >
-                <Lock className="w-4 h-4 text-[#B45309] shrink-0" aria-hidden="true" />
+                <Lock className="w-4 h-4 text-[#D97706] shrink-0" aria-hidden="true" />
                 Caregiver / Medical Guard Locked · Unlock
               </button>
             )
@@ -354,18 +348,18 @@ export function PatientSetupView({
             <button
               type="button"
               onClick={() => onSetElderProtection(true)}
-              className="min-h-[42px] inline-flex items-center gap-2 px-4 py-1.5 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#D4D0C5] text-xs font-semibold text-[#192321] whitespace-nowrap"
+              className="btn-clinical-secondary min-h-[42px] inline-flex items-center gap-2 px-4 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap"
             >
-              <ShieldCheck className="w-4 h-4 text-[#1B6B58]" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-[#0052CC]" aria-hidden="true" />
               Enable Elder / Caregiver Guard
             </button>
           )}
         </div>
       </div>
 
-      {/* Main 2-Column Static Viewport Grid (Each column scrolls cleanly inside itself) */}
+      {/* Main 2-Column Static Viewport Grid */}
       <div className="flex-1 min-h-0 grid grid-cols-12 gap-4 overflow-hidden">
-        {/* LEFT COLUMN (5 cols): Login Setup, Closed-Loop vs Portal Mode, Safety & Stop Uploading */}
+        {/* LEFT COLUMN (5 cols) */}
         <div
           data-testid="patient-setup-left-scroll"
           className="col-span-5 min-h-0 overflow-y-auto pr-1 flex flex-col gap-3"
@@ -373,16 +367,16 @@ export function PatientSetupView({
           {/* Card 1: Patient Login & Account Setup */}
           <section
             aria-label="Patient login setup"
-            className="bg-white rounded-2xl border border-[#E3E0D7] p-4 space-y-3 shrink-0"
+            className="bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-4 space-y-3 shrink-0"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <UserCheck className="w-4 h-4 text-[#1B6B58] shrink-0" aria-hidden="true" />
-                <h2 className="font-display text-lg font-semibold text-[#192321] whitespace-nowrap">
+                <UserCheck className="w-4 h-4 text-[#0052CC] shrink-0" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-[#0F172A] whitespace-nowrap">
                   Patient Account &amp; Login
                 </h2>
               </div>
-              <span className="text-[11px] font-medium text-[#1B6B58] whitespace-nowrap shrink-0">
+              <span className="text-[11px] font-semibold text-[#0E8345] whitespace-nowrap shrink-0">
                 {setup.loginUpdatedAt}
               </span>
             </div>
@@ -392,7 +386,7 @@ export function PatientSetupView({
                 <div className="space-y-1">
                   <label
                     htmlFor="setup-patient-name"
-                    className="block text-xs font-semibold text-[#3E4946]"
+                    className="block text-xs font-bold text-[#334155]"
                   >
                     Patient Full Name
                   </label>
@@ -401,14 +395,14 @@ export function PatientSetupView({
                     type="text"
                     value={patientName}
                     onChange={(e) => setPatientName(e.target.value)}
-                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] text-sm text-[#192321] focus:outline-2 focus:outline-[#1B6B58]"
+                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
                   />
                 </div>
 
                 <div className="space-y-1">
                   <label
                     htmlFor="setup-login-email"
-                    className="block text-xs font-semibold text-[#3E4946]"
+                    className="block text-xs font-bold text-[#334155]"
                   >
                     Login Email / Username
                   </label>
@@ -417,7 +411,7 @@ export function PatientSetupView({
                     type="text"
                     value={loginUsername}
                     onChange={(e) => setLoginUsername(e.target.value)}
-                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] text-sm text-[#192321] focus:outline-2 focus:outline-[#1B6B58]"
+                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
                   />
                 </div>
               </div>
@@ -426,7 +420,7 @@ export function PatientSetupView({
                 <div className="flex-1 space-y-1">
                   <label
                     htmlFor="setup-login-password"
-                    className="block text-xs font-semibold text-[#3E4946]"
+                    className="block text-xs font-bold text-[#334155]"
                   >
                     Station Password (leave blank to keep current)
                   </label>
@@ -436,25 +430,25 @@ export function PatientSetupView({
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="•••••••• (min 6 characters)"
-                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] text-sm text-[#192321] focus:outline-2 focus:outline-[#1B6B58]"
+                    className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="min-h-[40px] px-4 py-1.5 rounded-xl bg-[#192321] hover:bg-[#2B3A37] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+                  className="min-h-[40px] px-4 py-1.5 rounded-xl bg-[#0A2540] hover:bg-[#13355A] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors"
                 >
                   Save Login
                 </button>
               </div>
 
               {loginError && (
-                <p role="alert" className="text-xs font-semibold text-[#991B1B]">
+                <p role="alert" className="text-xs font-bold text-[#DC2626]">
                   {loginError}
                 </p>
               )}
               {loginFeedback && (
-                <p className="text-xs font-semibold text-[#1B6B58] inline-flex items-center gap-1.5">
+                <p className="text-xs font-bold text-[#0E8345] inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {loginFeedback}
                 </p>
@@ -465,13 +459,13 @@ export function PatientSetupView({
           {/* Card 2: Closed-Loop vs Doctor / Medical System Connectivity */}
           <section
             aria-label="Closed-loop or doctor portal connectivity"
-            className="bg-white rounded-2xl border border-[#E3E0D7] p-4 space-y-3 shrink-0"
+            className="bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-4 space-y-3 shrink-0"
           >
             <div>
-              <h2 className="font-display text-lg font-semibold text-[#192321]">
+              <h2 className="font-display text-lg font-bold text-[#0F172A]">
                 Station Mode: Closed-Loop vs. Doctor Portal
               </h2>
-              <p className="text-xs text-[#52605C]">
+              <p className="text-xs text-[#475569]">
                 Keep records strictly private on this station, or connect to your doctor&apos;s
                 medical system.
               </p>
@@ -491,20 +485,20 @@ export function PatientSetupView({
                 }}
                 className={`text-left rounded-xl p-3 border transition-colors flex flex-col gap-1.5 ${
                   setup.connectivityMode === 'CLOSED_LOOP'
-                    ? 'bg-[#EEF6F3] border-2 border-[#1B6B58]'
-                    : 'bg-[#FAF9F5] border-[#E3E0D7] hover:bg-white'
+                    ? 'bg-[#EBF4FF] border-2 border-[#0052CC]'
+                    : 'bg-[#F8FAFC] border-[#D8E2EC] hover:bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between gap-1.5">
-                  <CloudOff className="w-4 h-4 text-[#1B6B58]" aria-hidden="true" />
+                  <CloudOff className="w-4 h-4 text-[#0052CC]" aria-hidden="true" />
                   {isGuardLocked && setup.connectivityMode !== 'CLOSED_LOOP' && (
-                    <Lock className="w-3.5 h-3.5 text-[#B45309]" aria-label="Caregiver lock active" />
+                    <Lock className="w-3.5 h-3.5 text-[#D97706]" aria-label="Caregiver lock active" />
                   )}
                 </div>
-                <span className="text-sm font-semibold text-[#192321] leading-tight">
+                <span className="text-sm font-bold text-[#0F172A] leading-tight">
                   Closed-Loop Local
                 </span>
-                <span className="text-[11px] text-[#52605C] leading-snug">
+                <span className="text-[11px] text-[#475569] leading-snug">
                   No external portal. Manual records stay 100% private on this device.
                 </span>
               </button>
@@ -519,15 +513,15 @@ export function PatientSetupView({
                 }}
                 className={`text-left rounded-xl p-3 border transition-colors flex flex-col gap-1.5 ${
                   setup.connectivityMode === 'PORTAL_CONNECTED'
-                    ? 'bg-[#EEF6F3] border-2 border-[#1B6B58]'
-                    : 'bg-[#FAF9F5] border-[#E3E0D7] hover:bg-white'
+                    ? 'bg-[#EBF4FF] border-2 border-[#0052CC]'
+                    : 'bg-[#F8FAFC] border-[#D8E2EC] hover:bg-white'
                 }`}
               >
-                <Hospital className="w-4 h-4 text-[#1B6B58]" aria-hidden="true" />
-                <span className="text-sm font-semibold text-[#192321] leading-tight">
+                <Hospital className="w-4 h-4 text-[#0052CC]" aria-hidden="true" />
+                <span className="text-sm font-bold text-[#0F172A] leading-tight">
                   Doctor / MyChart
                 </span>
-                <span className="text-[11px] text-[#52605C] leading-snug">
+                <span className="text-[11px] text-[#475569] leading-snug">
                   Connect to Epic MyChart or clinic telemedicine to import digital records.
                 </span>
               </button>
@@ -536,14 +530,14 @@ export function PatientSetupView({
             {setup.connectivityMode === 'PORTAL_CONNECTED' && (
               <form
                 onSubmit={handleConnectPortalSubmit}
-                className="rounded-xl bg-[#FAF9F5] border border-[#E6E3DA] p-3 space-y-2"
+                className="rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] p-3 space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#192321]">
+                  <span className="text-xs font-bold text-[#0F172A]">
                     External Medical Portal Login
                   </span>
                   {setup.portalConnected && (
-                    <span className="text-[11px] font-semibold text-[#1B6B58]">
+                    <span className="text-[11px] font-bold text-[#0E8345]">
                       Connected · {setup.portalLastSyncAt ?? 'Active'}
                     </span>
                   )}
@@ -554,7 +548,7 @@ export function PatientSetupView({
                     aria-label="Select doctor portal provider"
                     value={portalProvider}
                     onChange={(e) => setPortalProvider(e.target.value as PortalProvider)}
-                    className="min-h-[38px] px-2.5 py-1 rounded-lg bg-white border border-[#D4D0C5] text-xs font-medium text-[#192321]"
+                    className="min-h-[38px] px-2.5 py-1 rounded-lg bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0F172A]"
                   >
                     {PORTAL_PROVIDERS.map((p) => (
                       <option key={p} value={p}>
@@ -569,21 +563,21 @@ export function PatientSetupView({
                     value={portalAccount}
                     onChange={(e) => setPortalAccount(e.target.value)}
                     placeholder="MyChart Account / Clinic ID"
-                    className="min-h-[38px] px-2.5 py-1 rounded-lg bg-white border border-[#D4D0C5] text-xs text-[#192321]"
+                    className="min-h-[38px] px-2.5 py-1 rounded-lg bg-white border border-[#CBD5E1] text-xs text-[#0F172A]"
                   />
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
                   {portalError ? (
-                    <span className="text-[11px] font-semibold text-[#991B1B]">{portalError}</span>
+                    <span className="text-[11px] font-bold text-[#DC2626]">{portalError}</span>
                   ) : (
-                    <span className="text-[11px] text-[#52605C]">
+                    <span className="text-[11px] text-[#475569]">
                       Signed in as {setup.portalAccountLabel}
                     </span>
                   )}
                   <button
                     type="submit"
-                    className="min-h-[36px] px-3.5 py-1 rounded-lg bg-[#1B6B58] hover:bg-[#155747] text-white text-xs font-semibold whitespace-nowrap shrink-0"
+                    className="btn-clinical-primary min-h-[36px] px-3.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0"
                   >
                     {setup.portalConnected ? 'Update Portal Link' : 'Connect Portal'}
                   </button>
@@ -596,15 +590,15 @@ export function PatientSetupView({
           <section
             aria-label="Stop uploading and elder caregiver safety controls"
             data-testid="upload-safety-guard-card"
-            className="bg-white rounded-2xl border border-[#E3E0D7] p-4 space-y-3 shrink-0"
+            className="bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-4 space-y-3 shrink-0"
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h2 className="font-display text-lg font-semibold text-[#192321] flex items-center gap-2">
-                  <ShieldAlert className="w-4 h-4 text-[#B45309]" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-[#0F172A] flex items-center gap-2">
+                  <ShieldAlert className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
                   Upload Control &amp; Elder Safety Guard
                 </h2>
-                <p className="text-xs text-[#52605C] mt-0.5 leading-snug">
+                <p className="text-xs text-[#475569] mt-0.5 leading-snug">
                   Prevents patients with memory loss from accidentally pausing uploads, removing
                   records, or discontinuing medications.
                 </p>
@@ -612,14 +606,14 @@ export function PatientSetupView({
             </div>
 
             {/* Elder Caregiver Protection Mode Row */}
-            <div className="rounded-xl bg-[#FAF9F5] border border-[#E6E3DA] px-3 py-2.5 flex items-center justify-between gap-3">
+            <div className="rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] px-3 py-2.5 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#192321]">
+                <p className="text-xs font-bold text-[#0F172A]">
                   {setup.elderCaregiverProtectionEnabled
                     ? 'Elder / Caregiver Protection: ACTIVE'
                     : 'Independent Patient Access (Unrestricted)'}
                 </p>
-                <p className="text-[11px] text-[#52605C] leading-snug">
+                <p className="text-[11px] text-[#475569] leading-snug">
                   {setup.elderCaregiverProtectionEnabled
                     ? `Only ${state.caregiverName} (Caregiver) or ${state.pcpName} (Medical Team) can stop uploads or disconnect.`
                     : 'Patient may pause uploads or change portal sync without a PIN.'}
@@ -635,7 +629,7 @@ export function PatientSetupView({
                       label: 'Switch to Independent Patient Access (Disable Elder Guard)',
                     })
                   }
-                  className="min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#F3F1EA] border border-[#D4D0C5] text-[11px] font-semibold text-[#3E4946] whitespace-nowrap shrink-0"
+                  className="min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#EBF4FF] border border-[#CBD5E1] text-[11px] font-bold text-[#334155] whitespace-nowrap shrink-0"
                 >
                   Change Mode
                 </button>
@@ -643,24 +637,24 @@ export function PatientSetupView({
                 <button
                   type="button"
                   onClick={() => onSetElderProtection(true)}
-                  className="min-h-[36px] px-3 py-1 rounded-lg bg-[#1B6B58] hover:bg-[#155747] text-white text-[11px] font-semibold whitespace-nowrap shrink-0"
+                  className="btn-clinical-primary min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap shrink-0"
                 >
                   Turn Guard On
                 </button>
               )}
             </div>
 
-            {/* Stop / Resume Uploading Button (Caregiver / Medical Team Protected when Guard ON) */}
+            {/* Stop / Resume Uploading Button */}
             <div
               className={`rounded-xl border p-3 flex items-center justify-between gap-3 ${
                 setup.uploadsStopped
-                  ? 'bg-[#FDF5F5] border-[#F0D5D5]'
-                  : 'bg-[#FDF9F0] border-[#EFE2C6]'
+                  ? 'bg-[#FEE2E2]/80 border-[#FCA5A5]'
+                  : 'bg-[#FEF3C7]/80 border-[#FCD34D]'
               }`}
             >
               <div className="min-w-0">
                 <p
-                  className={`text-xs font-semibold ${
+                  className={`text-xs font-bold ${
                     setup.uploadsStopped ? 'text-[#991B1B]' : 'text-[#78350F]'
                   }`}
                 >
@@ -668,7 +662,7 @@ export function PatientSetupView({
                     ? 'Record Uploads Stopped'
                     : 'Record Uploads Currently Active'}
                 </p>
-                <p className="text-[11px] text-[#52605C] leading-snug">
+                <p className="text-[11px] text-[#475569] leading-snug">
                   {setup.uploadsStopped
                     ? `Paused by ${setup.uploadsStoppedBy} (${setup.uploadsStoppedAt}). Scheduled medications remain active.`
                     : isGuardLocked
@@ -689,10 +683,10 @@ export function PatientSetupView({
                       : 'Stop All Medical Record Uploads',
                   })
                 }
-                className={`min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                className={`min-h-[42px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-colors ${
                   setup.uploadsStopped
-                    ? 'bg-[#1B6B58] hover:bg-[#155747] text-white'
-                    : 'bg-[#B45309] hover:bg-[#92400E] text-white'
+                    ? 'bg-[#0E8345] hover:bg-[#0A6C38] text-white'
+                    : 'bg-[#D97706] hover:bg-[#B45309] text-white'
                 }`}
               >
                 {isGuardLocked && <Lock className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -715,24 +709,24 @@ export function PatientSetupView({
         {/* RIGHT COLUMN (7 cols): MyChart Digital Import / Manual Record Upload + Stored Records Vault */}
         <section
           aria-label="Upload medical records and stored patient records"
-          className="col-span-7 bg-white rounded-2xl border border-[#E3E0D7] p-4 flex flex-col gap-3 min-h-0 overflow-hidden"
+          className="col-span-7 bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-4 flex flex-col gap-3 min-h-0 overflow-hidden"
         >
           {/* Mode Switcher Tabs for Record Upload */}
-          <div className="flex items-center justify-between gap-3 shrink-0 pb-2.5 border-b border-[#ECEAE2]">
+          <div className="flex items-center justify-between gap-3 shrink-0 pb-2.5 border-b border-[#E2E8F0]">
             <div
               role="tablist"
               aria-label="Medical record upload methods"
-              className="inline-flex items-center p-1 bg-[#EAE7DE] rounded-xl"
+              className="inline-flex items-center p-1 bg-[#E2EBF4] border border-[#CBD9E6] rounded-xl"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={uploadTab === 'MYCHART'}
                 onClick={() => setUploadTab('MYCHART')}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
                   uploadTab === 'MYCHART'
-                    ? 'bg-white text-[#192321] border border-[#D4D0C5] shadow-xs'
-                    : 'text-[#52605C] hover:text-[#192321]'
+                    ? 'bg-white text-[#0052CC] border border-[#C2DCFF] shadow-xs'
+                    : 'text-[#475569] hover:text-[#0A2540]'
                 }`}
               >
                 MyChart Digital Import
@@ -742,17 +736,17 @@ export function PatientSetupView({
                 role="tab"
                 aria-selected={uploadTab === 'MANUAL'}
                 onClick={() => setUploadTab('MANUAL')}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap ${
                   uploadTab === 'MANUAL'
-                    ? 'bg-white text-[#192321] border border-[#D4D0C5] shadow-xs'
-                    : 'text-[#52605C] hover:text-[#192321]'
+                    ? 'bg-white text-[#0052CC] border border-[#C2DCFF] shadow-xs'
+                    : 'text-[#475569] hover:text-[#0A2540]'
                 }`}
               >
                 Manual Upload &amp; Notes
               </button>
             </div>
 
-            <span className="text-xs font-mono font-semibold text-[#52605C] tabular-nums">
+            <span className="text-xs font-mono font-bold text-[#475569] tabular-nums">
               {setup.medicalRecords.length} stored{' '}
               {setup.medicalRecords.length === 1 ? 'record' : 'records'}
             </span>
@@ -763,9 +757,9 @@ export function PatientSetupView({
             <div
               role="status"
               data-testid="uploads-stopped-banner"
-              className="rounded-xl bg-[#FDF5F5] border border-[#F0D5D5] px-3.5 py-2.5 flex items-center justify-between gap-3 shrink-0"
+              className="rounded-xl bg-[#FEE2E2] border border-[#FCA5A5] px-3.5 py-2.5 flex items-center justify-between gap-3 shrink-0"
             >
-              <p className="text-xs font-semibold text-[#991B1B]">
+              <p className="text-xs font-bold text-[#991B1B]">
                 Uploading is currently stopped by {setup.uploadsStoppedBy}. Existing daily
                 medications continue dispensing normally.
               </p>
@@ -780,28 +774,28 @@ export function PatientSetupView({
             {uploadTab === 'MYCHART' ? (
               <div className="space-y-2.5">
                 {setup.connectivityMode === 'CLOSED_LOOP' || !setup.portalConnected ? (
-                  <div className="rounded-xl bg-[#FAF9F5] border border-[#E3E0D7] p-4 space-y-2.5">
-                    <p className="text-sm font-semibold text-[#192321]">
+                  <div className="rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] p-4 space-y-2.5">
+                    <p className="text-sm font-bold text-[#0F172A]">
                       Station is currently in Closed-Loop Private Mode
                     </p>
-                    <p className="text-xs text-[#52605C] leading-relaxed">
+                    <p className="text-xs text-[#475569] leading-relaxed">
                       No external doctor or MyChart portal is connected. You can still upload PDFs,
                       summaries, or any personal health notes manually using the{' '}
-                      <strong className="text-[#192321]">Manual Upload &amp; Notes</strong> tab, or
+                      <strong className="text-[#0F172A]">Manual Upload &amp; Notes</strong> tab, or
                       connect to Epic MyChart on the left.
                     </p>
                     <div className="flex items-center gap-2.5 pt-1">
                       <button
                         type="button"
                         onClick={() => setUploadTab('MANUAL')}
-                        className="min-h-[40px] px-4 py-1.5 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-xs font-semibold"
+                        className="btn-clinical-primary min-h-[40px] px-4 py-1.5 rounded-xl text-xs font-bold"
                       >
                         Upload Records Manually
                       </button>
                       <button
                         type="button"
                         onClick={() => onSetConnectivityMode('PORTAL_CONNECTED')}
-                        className="min-h-[40px] px-4 py-1.5 rounded-xl bg-white hover:bg-[#F3F1EA] border border-[#D4D0C5] text-xs font-semibold text-[#192321]"
+                        className="btn-clinical-secondary min-h-[40px] px-4 py-1.5 rounded-xl text-xs font-bold"
                       >
                         Switch to Doctor Portal
                       </button>
@@ -811,10 +805,10 @@ export function PatientSetupView({
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-semibold text-[#192321]">
+                        <h3 className="text-sm font-bold text-[#0F172A]">
                           Select Digital Records to Import from {setup.portalProvider}
                         </h3>
-                        <p className="text-xs text-[#52605C]">
+                        <p className="text-xs text-[#475569]">
                           Choose only the medical records you feel comfortable importing to this
                           station.
                         </p>
@@ -825,7 +819,7 @@ export function PatientSetupView({
                         data-testid="import-mychart-records-btn"
                         disabled={setup.uploadsStopped || selectedMyChartKeys.length === 0}
                         onClick={handleImportMyChart}
-                        className="min-h-[42px] px-4 py-1.5 rounded-xl bg-[#1B6B58] hover:bg-[#155747] disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+                        className="btn-clinical-primary min-h-[42px] px-4 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0"
                       >
                         Import Selected ({selectedMyChartKeys.length})
                       </button>
@@ -842,8 +836,8 @@ export function PatientSetupView({
                             key={rec.key}
                             className={`rounded-xl p-2.5 border cursor-pointer flex items-start gap-2.5 transition-colors ${
                               checked
-                                ? 'bg-[#EEF6F3] border-[#1B6B58]'
-                                : 'bg-[#FAF9F5] border-[#E6E3DA] hover:bg-white'
+                                ? 'bg-[#EBF4FF] border-[#0052CC]'
+                                : 'bg-[#F8FAFC] border-[#D8E2EC] hover:bg-white'
                             }`}
                           >
                             <input
@@ -851,18 +845,18 @@ export function PatientSetupView({
                               checked={checked}
                               disabled={setup.uploadsStopped}
                               onChange={() => toggleMyChartKey(rec.key)}
-                              className="mt-0.5 w-4 h-4 accent-[#1B6B58] shrink-0"
+                              className="mt-0.5 w-4 h-4 accent-[#0052CC] shrink-0"
                             />
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="text-xs font-semibold text-[#192321] leading-tight">
+                                <span className="text-xs font-bold text-[#0F172A] leading-tight">
                                   {rec.title}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-[#52605C] mt-0.5 leading-snug">
+                              <p className="text-[11px] text-[#475569] mt-0.5 leading-snug">
                                 {rec.summary}
                               </p>
-                              <span className="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider text-[#1B6B58]">
+                              <span className="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider text-[#0052CC]">
                                 {alreadyImported ? 'Already in Station' : rec.category}
                               </span>
                             </div>
@@ -872,7 +866,7 @@ export function PatientSetupView({
                     </div>
 
                     {importFeedback && (
-                      <p className="text-xs font-semibold text-[#1B6B58] inline-flex items-center gap-1.5">
+                      <p className="text-xs font-bold text-[#0E8345] inline-flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                         {importFeedback}
                       </p>
@@ -884,26 +878,26 @@ export function PatientSetupView({
               /* Manual Record File Upload & Freeform Health Info Entry */
               <form onSubmit={handleManualSubmit} className="space-y-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#192321]">
+                  <h3 className="text-sm font-bold text-[#0F172A]">
                     Manually Upload Records or Share Only What You Choose
                   </h3>
-                  <p className="text-xs text-[#52605C]">
+                  <p className="text-xs text-[#475569]">
                     Works in Closed-Loop Local mode with zero external portals. Attach a document or
                     type notes directly.
                   </p>
                 </div>
 
                 {/* Real Browser File Upload Control */}
-                <div className="rounded-xl border border-dashed border-[#B7C7C0] bg-[#F7FAF8] p-3 flex items-center justify-between gap-3">
+                <div className="rounded-xl border border-dashed border-[#93C5FD] bg-[#EBF4FF]/60 p-3 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <FileUp className="w-5 h-5 text-[#1B6B58] shrink-0" aria-hidden="true" />
+                    <FileUp className="w-5 h-5 text-[#0052CC] shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#192321] truncate">
+                      <p className="text-xs font-bold text-[#0F172A] truncate">
                         {attachedFile
                           ? `Selected: ${attachedFile.name} (${attachedFile.sizeLabel})`
                           : 'Attach Medical Record File (PDF, Image, Discharge Summary)'}
                       </p>
-                      <p className="text-[11px] text-[#52605C]">
+                      <p className="text-[11px] text-[#475569]">
                         Stored locally on this countertop station — optional if typing notes below.
                       </p>
                     </div>
@@ -921,10 +915,10 @@ export function PatientSetupView({
                   />
                   <label
                     htmlFor="manual-record-file-input"
-                    className={`min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-xl bg-white border border-[#1B6B58] text-xs font-semibold text-[#1B6B58] whitespace-nowrap shrink-0 transition-colors ${
+                    className={`btn-clinical-secondary min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 ${
                       setup.uploadsStopped
                         ? 'opacity-45 cursor-not-allowed'
-                        : 'hover:bg-[#EEF6F3] cursor-pointer'
+                        : 'cursor-pointer'
                     }`}
                   >
                     Choose File
@@ -935,7 +929,7 @@ export function PatientSetupView({
                   <div className="space-y-1">
                     <label
                       htmlFor="manual-record-title"
-                      className="block text-xs font-semibold text-[#3E4946]"
+                      className="block text-xs font-bold text-[#334155]"
                     >
                       Record Title
                     </label>
@@ -946,14 +940,14 @@ export function PatientSetupView({
                       value={manualTitle}
                       onChange={(e) => setManualTitle(e.target.value)}
                       placeholder="e.g. Cardiology Discharge Summary or Allergy Note"
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] text-sm text-[#192321] disabled:opacity-50"
+                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] disabled:opacity-50"
                     />
                   </div>
 
                   <div className="space-y-1">
                     <label
                       htmlFor="manual-record-category"
-                      className="block text-xs font-semibold text-[#3E4946]"
+                      className="block text-xs font-bold text-[#334155]"
                     >
                       Category
                     </label>
@@ -962,7 +956,7 @@ export function PatientSetupView({
                       disabled={setup.uploadsStopped}
                       value={manualCategory}
                       onChange={(e) => setManualCategory(e.target.value as MedicalRecordCategory)}
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] text-sm text-[#192321] disabled:opacity-50"
+                      className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#0F172A] disabled:opacity-50"
                     >
                       {RECORD_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -976,7 +970,7 @@ export function PatientSetupView({
                 <div className="space-y-1">
                   <label
                     htmlFor="manual-record-summary"
-                    className="block text-xs font-semibold text-[#3E4946]"
+                    className="block text-xs font-bold text-[#334155]"
                   >
                     Notes / Information You Choose to Share (Optional)
                   </label>
@@ -987,19 +981,19 @@ export function PatientSetupView({
                     value={manualSummary}
                     onChange={(e) => setManualSummary(e.target.value)}
                     placeholder="Add allergies, doctor phone number, pharmacy preferences, or special care instructions..."
-                    className="w-full px-3 py-2 rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] text-xs text-[#192321] disabled:opacity-50"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs text-[#0F172A] disabled:opacity-50"
                   />
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     {manualError && (
-                      <p role="alert" className="text-xs font-semibold text-[#991B1B]">
+                      <p role="alert" className="text-xs font-bold text-[#DC2626]">
                         {manualError}
                       </p>
                     )}
                     {manualFeedback && (
-                      <p className="text-xs font-semibold text-[#1B6B58] inline-flex items-center gap-1.5">
+                      <p className="text-xs font-bold text-[#0E8345] inline-flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                         {manualFeedback}
                       </p>
@@ -1010,7 +1004,7 @@ export function PatientSetupView({
                     type="submit"
                     data-testid="save-manual-record-btn"
                     disabled={setup.uploadsStopped}
-                    className="min-h-[42px] px-5 py-2 rounded-xl bg-[#1B6B58] hover:bg-[#155747] disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold whitespace-nowrap shrink-0"
+                    className="btn-clinical-primary min-h-[42px] px-5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0"
                   >
                     Save to Station Records
                   </button>
@@ -1019,13 +1013,13 @@ export function PatientSetupView({
             )}
 
             {/* Stored Patient Medical Records List */}
-            <div className="pt-3 border-t border-[#ECEAE2] space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#52605C]">
+            <div className="pt-3 border-t border-[#E2E8F0] space-y-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#475569]">
                 Stored Patient Medical Records
               </h3>
 
               {setup.medicalRecords.length === 0 ? (
-                <p className="text-xs text-[#52605C] py-3">
+                <p className="text-xs text-[#475569] py-3">
                   No medical records stored yet. Import from MyChart or upload manually above.
                 </p>
               ) : (
@@ -1033,33 +1027,33 @@ export function PatientSetupView({
                   {setup.medicalRecords.map((record) => (
                     <li
                       key={record.id}
-                      className="rounded-xl bg-[#FAF9F5] border border-[#E6E3DA] p-3 flex items-start justify-between gap-3"
+                      className="rounded-xl bg-[#F8FAFC] border border-[#D8E2EC] p-3 flex items-start justify-between gap-3"
                     >
                       <div className="flex items-start gap-2.5 min-w-0">
                         <FileText
-                          className="w-4 h-4 text-[#1B6B58] shrink-0 mt-0.5"
+                          className="w-4 h-4 text-[#0052CC] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-semibold text-[#192321]">
+                            <span className="text-xs font-bold text-[#0F172A]">
                               {record.title}
                             </span>
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white border border-[#DCD8CD] text-[#3E4946]">
+                            <span className="badge-clinical-ice text-[10px] font-bold px-2 py-0.5 rounded">
                               {record.source === 'MYCHART_IMPORT'
                                 ? 'MyChart Import'
                                 : record.source === 'MANUAL_UPLOAD'
                                   ? 'File Upload'
                                   : 'Manual Note'}
                             </span>
-                            <span className="text-[10px] font-medium text-[#52605C]">
+                            <span className="text-[10px] font-semibold text-[#64748B]">
                               {record.category}
                             </span>
                           </div>
-                          <p className="text-xs text-[#3E4946] mt-0.5 leading-snug">
+                          <p className="text-xs text-[#334155] mt-0.5 leading-snug">
                             {record.summary}
                           </p>
-                          <p className="text-[11px] text-[#6A7672] mt-1 font-mono">
+                          <p className="text-[11px] text-[#64748B] mt-1 font-mono">
                             {record.fileName ? `${record.fileName} · ` : ''}
                             {record.uploadedAt} · {record.uploadedBy}
                           </p>
@@ -1076,7 +1070,7 @@ export function PatientSetupView({
                             label: `Remove "${record.title}" from Patient Records`,
                           })
                         }
-                        className="min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#FDF5F5] border border-[#DCD8CD] hover:border-[#F0D5D5] text-[#52605C] hover:text-[#991B1B] text-[11px] font-semibold inline-flex items-center gap-1 shrink-0 transition-colors"
+                        className="min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#FEE2E2] border border-[#D8E2EC] hover:border-[#FCA5A5] text-[#475569] hover:text-[#DC2626] text-[11px] font-bold inline-flex items-center gap-1 shrink-0 transition-colors"
                       >
                         {isGuardLocked && <Lock className="w-3 h-3" aria-hidden="true" />}
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -1098,22 +1092,22 @@ export function PatientSetupView({
           aria-modal="true"
           aria-labelledby="guardian-pin-dialog-title"
           data-testid="guardian-pin-modal"
-          className="absolute inset-0 z-30 bg-[#192321]/45 backdrop-blur-[1px] flex items-center justify-center p-6"
+          className="absolute inset-0 z-30 bg-[#0A2540]/55 backdrop-blur-[1px] flex items-center justify-center p-6"
         >
-          <div className="w-full max-w-md bg-white rounded-2xl border border-[#D4D0C5] shadow-xl p-5 space-y-4">
-            <div className="flex items-start justify-between gap-3">
+          <div className="w-full max-w-md bg-white rounded-2xl border border-[#D8E2EC] shadow-2xl overflow-hidden">
+            <div className="bg-[#0A2540] px-5 py-4 border-b-2 border-[#00A3E0] flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#FDF9F0] border border-[#E5C17B] flex items-center justify-center shrink-0">
-                  <Lock className="w-4 h-4 text-[#B45309]" aria-hidden="true" />
+                <div className="w-9 h-9 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] flex items-center justify-center shrink-0">
+                  <Lock className="w-4 h-4 text-[#D97706]" aria-hidden="true" />
                 </div>
                 <div>
                   <h2
                     id="guardian-pin-dialog-title"
-                    className="font-display text-lg font-semibold text-[#192321] leading-tight"
+                    className="font-display text-lg font-bold text-white leading-tight"
                   >
                     Caregiver or Medical Team Verification
                   </h2>
-                  <p className="text-xs text-[#52605C]">
+                  <p className="text-xs text-[#CBD5E1]">
                     Elder safety protection is enabled for {state.patientName}.
                   </p>
                 </div>
@@ -1126,98 +1120,100 @@ export function PatientSetupView({
                   setPinInput('');
                   setPinError(null);
                 }}
-                className="w-8 h-8 rounded-lg hover:bg-[#F2F0E8] flex items-center justify-center text-[#52605C]"
+                className="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white border border-white/25"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="rounded-xl bg-[#FAF9F5] border border-[#E6E3DA] px-3.5 py-2.5">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#52605C]">
-                Requested Action
-              </p>
-              <p className="text-xs font-semibold text-[#192321] mt-0.5">{pendingAction.label}</p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                aria-pressed={pinRoleHint === 'CAREGIVER'}
-                onClick={() => setPinRoleHint('CAREGIVER')}
-                className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-semibold text-left ${
-                  pinRoleHint === 'CAREGIVER'
-                    ? 'bg-[#EEF6F3] border-[#1B6B58] text-[#124A3D]'
-                    : 'bg-white border-[#D4D0C5] text-[#52605C]'
-                }`}
-              >
-                Caregiver ({state.caregiverName})
-              </button>
-              <button
-                type="button"
-                aria-pressed={pinRoleHint === 'MEDICAL_TEAM'}
-                onClick={() => setPinRoleHint('MEDICAL_TEAM')}
-                className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-semibold text-left ${
-                  pinRoleHint === 'MEDICAL_TEAM'
-                    ? 'bg-[#EEF6F3] border-[#1B6B58] text-[#124A3D]'
-                    : 'bg-white border-[#D4D0C5] text-[#52605C]'
-                }`}
-              >
-                Medical Team ({state.pcpName})
-              </button>
-            </div>
-
-            <form onSubmit={handleVerifyPinSubmit} className="space-y-3">
-              <div className="space-y-1">
-                <label
-                  htmlFor="guardian-pin-code-input"
-                  className="block text-xs font-semibold text-[#3E4946]"
-                >
-                  {pinRoleHint === 'CAREGIVER'
-                    ? `Enter Caregiver PIN (Demo PIN: ${CAREGIVER_PIN_CODE})`
-                    : `Enter Medical Team Clinician Code (Demo Code: ${MEDICAL_TEAM_PIN_CODE})`}
-                </label>
-                <input
-                  id="guardian-pin-code-input"
-                  type="password"
-                  inputMode="numeric"
-                  autoFocus
-                  value={pinInput}
-                  onChange={(e) => {
-                    setPinInput(e.target.value);
-                    setPinError(null);
-                  }}
-                  placeholder="4-digit authorization code"
-                  className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FAF9F5] border border-[#D4D0C5] font-mono text-base tracking-widest text-[#192321] focus:outline-2 focus:outline-[#1B6B58]"
-                />
+            <div className="p-5 space-y-4">
+              <div className="rounded-xl bg-[#F0F4F8] border border-[#D8E2EC] px-3.5 py-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#475569]">
+                  Requested Action
+                </p>
+                <p className="text-xs font-bold text-[#0F172A] mt-0.5">{pendingAction.label}</p>
               </div>
 
-              {pinError && (
-                <p role="alert" className="text-xs font-semibold text-[#991B1B]">
-                  {pinError}
-                </p>
-              )}
-
-              <div className="flex items-center justify-end gap-2.5 pt-1">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
-                  onClick={() => {
-                    setPendingAction(null);
-                    setPinInput('');
-                    setPinError(null);
-                  }}
-                  className="min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#D4D0C5] text-xs font-semibold text-[#192321]"
+                  aria-pressed={pinRoleHint === 'CAREGIVER'}
+                  onClick={() => setPinRoleHint('CAREGIVER')}
+                  className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold text-left ${
+                    pinRoleHint === 'CAREGIVER'
+                      ? 'bg-[#EBF4FF] border-[#0052CC] text-[#004085]'
+                      : 'bg-white border-[#D8E2EC] text-[#475569]'
+                  }`}
                 >
-                  Cancel
+                  Caregiver ({state.caregiverName})
                 </button>
                 <button
-                  type="submit"
-                  data-testid="confirm-guardian-pin-btn"
-                  className="min-h-[42px] px-5 py-2 rounded-xl bg-[#1B6B58] hover:bg-[#155747] text-white text-xs font-semibold"
+                  type="button"
+                  aria-pressed={pinRoleHint === 'MEDICAL_TEAM'}
+                  onClick={() => setPinRoleHint('MEDICAL_TEAM')}
+                  className={`min-h-[40px] px-3 py-1.5 rounded-xl border text-xs font-bold text-left ${
+                    pinRoleHint === 'MEDICAL_TEAM'
+                      ? 'bg-[#EBF4FF] border-[#0052CC] text-[#004085]'
+                      : 'bg-white border-[#D8E2EC] text-[#475569]'
+                  }`}
                 >
-                  Verify &amp; Continue
+                  Medical Team ({state.pcpName})
                 </button>
               </div>
-            </form>
+
+              <form onSubmit={handleVerifyPinSubmit} className="space-y-3">
+                <div className="space-y-1">
+                  <label
+                    htmlFor="guardian-pin-code-input"
+                    className="block text-xs font-bold text-[#334155]"
+                  >
+                    {pinRoleHint === 'CAREGIVER'
+                      ? `Enter Caregiver PIN (Demo PIN: ${CAREGIVER_PIN_CODE})`
+                      : `Enter Medical Team Clinician Code (Demo Code: ${MEDICAL_TEAM_PIN_CODE})`}
+                  </label>
+                  <input
+                    id="guardian-pin-code-input"
+                    type="password"
+                    inputMode="numeric"
+                    autoFocus
+                    value={pinInput}
+                    onChange={(e) => {
+                      setPinInput(e.target.value);
+                      setPinError(null);
+                    }}
+                    placeholder="4-digit authorization code"
+                    className="w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] font-mono text-base tracking-widest text-[#0F172A] focus:outline-2 focus:outline-[#0052CC]"
+                  />
+                </div>
+
+                {pinError && (
+                  <p role="alert" className="text-xs font-bold text-[#DC2626]">
+                    {pinError}
+                  </p>
+                )}
+
+                <div className="flex items-center justify-end gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPendingAction(null);
+                      setPinInput('');
+                      setPinError(null);
+                    }}
+                    className="min-h-[42px] px-4 py-2 rounded-xl bg-white hover:bg-[#F0F4F8] border border-[#D8E2EC] text-xs font-bold text-[#334155]"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    data-testid="confirm-guardian-pin-btn"
+                    className="btn-clinical-primary min-h-[42px] px-5 py-2 rounded-xl text-xs font-bold"
+                  >
+                    Verify &amp; Continue
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </div>
       )}

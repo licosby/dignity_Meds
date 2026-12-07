@@ -11,7 +11,7 @@ export function PillVisual({ visual, name, compact = false }: PillVisualProps) {
     <div
       className={`${
         compact ? 'w-12 h-12 rounded-xl' : 'w-20 h-20 rounded-2xl'
-      } bg-[#F6F5F0] border border-[#E3E0D7] flex items-center justify-center shrink-0`}
+      } bg-[#F0F4F8] border border-[#D8E2EC] flex items-center justify-center shrink-0`}
       aria-label={`${name} tablet appearance: ${visual.shape}, imprint ${visual.imprint}`}
     >
       <svg
@@ -31,7 +31,7 @@ export function PillVisual({ visual, name, compact = false }: PillVisualProps) {
               rx="22"
               ry="14"
               fill={visual.colorHex}
-              stroke="#B8B3A7"
+              stroke="#94A3B8"
               strokeWidth="1.5"
             />
             <line
@@ -39,7 +39,7 @@ export function PillVisual({ visual, name, compact = false }: PillVisualProps) {
               y1="16"
               x2="29"
               y2="42"
-              stroke="#9D968B"
+              stroke="#64748B"
               strokeWidth="1"
               strokeOpacity="0.55"
             />
@@ -52,7 +52,7 @@ export function PillVisual({ visual, name, compact = false }: PillVisualProps) {
               cy="29"
               r="18"
               fill={visual.colorHex}
-              stroke="#B8B3A7"
+              stroke="#94A3B8"
               strokeWidth="1.5"
             />
             <line
@@ -60,7 +60,7 @@ export function PillVisual({ visual, name, compact = false }: PillVisualProps) {
               y1="29"
               x2="44"
               y2="29"
-              stroke="#9D968B"
+              stroke="#64748B"
               strokeWidth="1"
               strokeOpacity="0.55"
             />
@@ -75,13 +75,13 @@ export function PillVisual({ visual, name, compact = false }: PillVisualProps) {
               height="22"
               rx="11"
               fill={visual.colorHex}
-              stroke="#B8B3A7"
+              stroke="#94A3B8"
               strokeWidth="1.5"
             />
             <path
               d="M29 18H39C45.0751 18 50 22.9249 50 29C50 35.0751 45.0751 40 39 40H29V18Z"
-              fill="#DCEAE4"
-              stroke="#B8B3A7"
+              fill="#DBEAFE"
+              stroke="#94A3B8"
               strokeWidth="1.5"
             />
           </>
@@ -92,7 +92,7 @@ export function PillVisual({ visual, name, compact = false }: PillVisualProps) {
           textAnchor="middle"
           fontSize="9"
           fontWeight="600"
-          fill="#3E4946"
+          fill="#334155"
           fontFamily="IBM Plex Mono, monospace"
         >
           {visual.imprint}
@@ -130,8 +130,8 @@ export function CarouselRingVisual({
           cx={cx}
           cy={cy}
           r={102}
-          fill="#F6F5F0"
-          stroke="#D9D5CA"
+          fill="#F0F4F8"
+          stroke="#CBD5E1"
           strokeWidth="1.5"
         />
         <circle
@@ -139,7 +139,7 @@ export function CarouselRingVisual({
           cy={cy}
           r={56}
           fill="#FFFFFF"
-          stroke="#E3E0D7"
+          stroke="#D8E2EC"
           strokeWidth="1.5"
         />
         {Array.from({ length: totalSlots }, (_, idx) => {
@@ -151,14 +151,14 @@ export function CarouselRingVisual({
           const targetIdx = highlightedSlots.indexOf(slotNum);
           const isFilled = isTarget && targetIdx < filledCount;
 
-          let fill = '#E8E5DC';
-          let stroke = '#CFCAC0';
+          let fill = '#E2E8F0';
+          let stroke = '#CBD5E1';
           if (isFilled) {
-            fill = '#1B6B58';
-            stroke = '#124A3D';
+            fill = '#0E8345';
+            stroke = '#065F46';
           } else if (isTarget) {
             fill = '#FEF3C7';
-            stroke = '#B45309';
+            stroke = '#D97706';
           }
 
           return (
@@ -179,8 +179,8 @@ export function CarouselRingVisual({
           y={cy - 6}
           textAnchor="middle"
           fontSize="13"
-          fontWeight="600"
-          fill="#192321"
+          fontWeight="700"
+          fill="#0A2540"
           fontFamily="Plus Jakarta Sans, sans-serif"
         >
           28-Dose
@@ -190,7 +190,7 @@ export function CarouselRingVisual({
           y={cy + 14}
           textAnchor="middle"
           fontSize="12"
-          fill="#52605C"
+          fill="#475569"
           fontFamily="IBM Plex Mono, monospace"
         >
           Wells {highlightedSlots[0]}–{highlightedSlots[highlightedSlots.length - 1]}

@@ -132,9 +132,9 @@ export default function App() {
     state.comfortReminders.find((r) => r.id === 'warm-water')?.active ?? false;
 
   return (
-    <div className="h-dvh w-screen overflow-hidden bg-[#ECEAE2] flex items-center justify-center p-0 2xl:p-4">
+    <div className="h-dvh w-screen overflow-hidden bg-[#DCE6F1] flex items-center justify-center p-0 2xl:p-4">
       {/* Fixed 10.1-inch Landscape Countertop Tablet Display Shell (1280×800 zero-scroll canvas) */}
-      <div className="relative w-full max-w-[1280px] h-full max-h-[800px] bg-[#F6F5F0] 2xl:rounded-[28px] 2xl:border 2xl:border-[#D5D1C5] 2xl:shadow-[0_18px_50px_-24px_rgba(25,35,33,0.22)] flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-[1280px] h-full max-h-[800px] bg-[#F0F4F8] 2xl:rounded-[28px] 2xl:border 2xl:border-[#C7D6E6] 2xl:shadow-[0_20px_50px_-20px_rgba(10,37,64,0.22)] flex flex-col overflow-hidden">
         <TopBar
           activeScreen={state.activeScreen}
           language={state.language}
@@ -150,10 +150,10 @@ export default function App() {
             role="status"
             aria-live="polite"
             data-testid="offline-edge-banner"
-            className="shrink-0 bg-[#161B22] border-b border-[#D29922] px-5 py-2 flex items-center justify-center gap-2.5 text-[#F0F6FC]"
+            className="shrink-0 bg-[#FEF3C7] border-b border-[#F59E0B] px-5 py-2 flex items-center justify-center gap-2.5 text-[#92400E]"
           >
-            <WifiOff className="w-4 h-4 text-[#D29922] shrink-0" aria-hidden="true" />
-            <p className="text-xs sm:text-sm font-semibold text-[#F0F6FC] truncate">
+            <WifiOff className="w-4 h-4 text-[#D97706] shrink-0" aria-hidden="true" />
+            <p className="text-xs sm:text-sm font-semibold text-[#78350F] truncate">
               {copy.offlineBannerText}
             </p>
           </div>

@@ -63,14 +63,14 @@ export function HomeDashboardView({
       data-testid="home-dashboard-static"
       className="h-full px-6 py-2.5 flex flex-col gap-2.5 overflow-hidden"
     >
-      {/* Row 1: Warm Compact Header */}
+      {/* Row 1: Clinical Navy Header */}
       <div className="flex items-center justify-between gap-4 shrink-0">
         <div className="flex items-baseline gap-3 min-w-0">
-          <h1 className="font-display text-2xl lg:text-[26px] leading-none font-semibold text-[#192321] whitespace-nowrap">
+          <h1 className="font-display text-2xl lg:text-[26px] leading-none font-bold text-[#0A2540] whitespace-nowrap">
             {greeting}
           </h1>
-          <p className="text-sm text-[#52605C] truncate">
-            <span className="tabular-nums font-semibold text-[#192321]">
+          <p className="text-sm text-[#475569] truncate">
+            <span className="tabular-nums font-semibold text-[#0F172A]">
               {takenCount} of {state.scheduledMeds.length}
             </span>{' '}
             daily doses completed
@@ -81,12 +81,12 @@ export function HomeDashboardView({
           <button
             type="button"
             onClick={onGoToSchedule}
-            className="min-h-[38px] inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-white hover:bg-[#FAF9F5] border border-[#D4D0C5] text-sm font-semibold text-[#192321] transition-colors whitespace-nowrap"
+            className="btn-clinical-secondary min-h-[38px] inline-flex items-center gap-2 px-3.5 py-1 rounded-xl text-sm font-semibold whitespace-nowrap shadow-xs"
           >
-            <CalendarClock className="w-4 h-4 text-[#1B6B58]" aria-hidden="true" />
+            <CalendarClock className="w-4 h-4 text-[#0052CC]" aria-hidden="true" />
             Full Schedule
           </button>
-          <div className="font-mono text-2xl font-semibold text-[#192321] tabular-nums">
+          <div className="font-mono text-2xl font-bold text-[#0A2540] tabular-nums">
             {currentTime}
           </div>
         </div>
@@ -104,18 +104,18 @@ export function HomeDashboardView({
         <section
           aria-label="Low monthly supply refill reminder"
           data-testid="home-refill-reminder"
-          className="shrink-0 rounded-2xl bg-[#FDF9F0] border border-[#E5C17B] px-4 py-1.5 flex items-center justify-between gap-4"
+          className="shrink-0 rounded-2xl bg-[#FEF3C7] border border-[#F59E0B] px-4 py-1.5 flex items-center justify-between gap-4 shadow-xs"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <AlertTriangle
-              className="w-4 h-4 text-[#B45309] shrink-0"
+              className="w-4 h-4 text-[#D97706] shrink-0"
               aria-hidden="true"
             />
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#92400E] whitespace-nowrap">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#92400E] whitespace-nowrap">
                 Refill Reminder · Under {REFILL_REMINDER_THRESHOLD} Doses Left
               </span>
-              <span aria-hidden="true" className="text-[#C8A15A]">
+              <span aria-hidden="true" className="text-[#D97706]">
                 ·
               </span>
               <span className="text-sm font-semibold text-[#78350F] truncate">
@@ -132,7 +132,7 @@ export function HomeDashboardView({
           <button
             type="button"
             onClick={onOpenRefillPage}
-            className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl bg-[#B45309] hover:bg-[#92400E] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 shadow-xs"
           >
             Refill Page
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -140,25 +140,25 @@ export function HomeDashboardView({
         </section>
       )}
 
-      {/* Row 4: Monthly Supply Bar Chart (7 cols) + Skip-Risk Overview (5 cols) — balanced even padding & zero clipping */}
+      {/* Row 4: Monthly Supply Bar Chart (7 cols) + Skip-Risk Overview (5 cols) */}
       <div className="flex-1 min-h-0 grid grid-cols-12 gap-3.5 overflow-hidden">
-        {/* Monthly Supply Bar Chart (balanced 3×3 grid so all 9 meds fit cleanly with even padding) */}
+        {/* Monthly Supply Bar Chart */}
         <section
           aria-label="Monthly medication supply bar chart"
-          className="col-span-7 bg-white rounded-2xl border border-[#E3E0D7] p-3.5 flex flex-col gap-2.5 min-h-0 overflow-hidden"
+          className="col-span-7 bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-3.5 flex flex-col gap-2.5 min-h-0 overflow-hidden"
         >
           <div className="flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-baseline gap-2 min-w-0">
-              <h2 className="font-display text-lg font-semibold text-[#192321] leading-tight whitespace-nowrap">
+              <h2 className="font-display text-lg font-bold text-[#0F172A] leading-tight whitespace-nowrap">
                 Doses Left for the Month
               </h2>
-              <span className="text-xs text-[#52605C] truncate">
+              <span className="text-xs text-[#475569] truncate">
                 30-day supply · Amber &lt;{REFILL_REMINDER_THRESHOLD}
               </span>
             </div>
-            <div className="flex items-center gap-3 text-xs font-medium text-[#52605C] shrink-0">
+            <div className="flex items-center gap-3 text-xs font-medium text-[#475569] shrink-0">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#1B6B58]" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#0E8345]" aria-hidden="true" />
                 Healthy
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -188,12 +188,12 @@ export function HomeDashboardView({
                       onGoToPrn(bar.id);
                     }
                   }}
-                  className={`w-full h-full text-left rounded-xl px-2.5 py-2 border transition-colors flex flex-col justify-between gap-1.5 focus-visible:outline-2 focus-visible:outline-[#1B6B58] ${
+                  className={`w-full h-full text-left rounded-xl px-2.5 py-2 border transition-colors flex flex-col justify-between gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0052CC] ${
                     isSelected
-                      ? 'bg-[#EEF6F3] border-[#1B6B58]'
+                      ? 'bg-[#EBF4FF] border-[#0052CC] shadow-xs'
                       : bar.needsRefillReminder
-                        ? 'bg-[#FDF9F0] border-[#E8CFA0] hover:bg-[#FBF3E0]'
-                        : 'bg-[#FAF9F5] border-[#EAE7DE] hover:bg-[#F3F1EA]'
+                        ? 'bg-[#FEF3C7]/60 border-[#F59E0B] hover:bg-[#FEF3C7]'
+                        : 'bg-[#F8FAFC] border-[#D8E2EC] hover:bg-[#F0F4F8]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1.5 min-w-0">
@@ -204,27 +204,27 @@ export function HomeDashboardView({
                         size="xs"
                       />
                       <div className="min-w-0">
-                        <span className="block text-xs font-semibold text-[#192321] truncate leading-tight">
+                        <span className="block text-xs font-semibold text-[#0F172A] truncate leading-tight">
                           {bar.name.replace(' (Low-Dose)', '')}
                         </span>
-                        <span className="block text-[10px] font-mono text-[#52605C] truncate leading-tight">
+                        <span className="block text-[10px] font-mono text-[#475569] truncate leading-tight">
                           {bar.dose}
                         </span>
                       </div>
                     </div>
                     <span
-                      className={`font-mono text-xs font-semibold tabular-nums shrink-0 ${
-                        bar.needsRefillReminder ? 'text-[#B45309]' : 'text-[#192321]'
+                      className={`font-mono text-xs font-bold tabular-nums shrink-0 ${
+                        bar.needsRefillReminder ? 'text-[#B45309]' : 'text-[#0F172A]'
                       }`}
                     >
                       {bar.dosesLeft}/{bar.monthlyCapacity}
                     </span>
                   </div>
 
-                  <div className="relative w-full h-1.5 rounded-full bg-[#E5E2D8] overflow-hidden shrink-0">
+                  <div className="relative w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden shrink-0">
                     <div
                       className={`h-full rounded-full transition-all ${
-                        bar.needsRefillReminder ? 'bg-[#D97706]' : 'bg-[#1B6B58]'
+                        bar.needsRefillReminder ? 'bg-[#D97706]' : 'bg-[#0E8345]'
                       }`}
                       style={{ width: `${Math.max(5, bar.percentRemaining)}%` }}
                     />
@@ -242,17 +242,17 @@ export function HomeDashboardView({
           </div>
         </section>
 
-        {/* Visual Skip-Risk Overview Panel with even padding and horizontal risk dial */}
+        {/* Visual Skip-Risk Overview Panel */}
         <section
           aria-label="Dashboard skip-risk meter"
-          className="col-span-5 bg-white rounded-2xl border border-[#E3E0D7] p-3.5 flex flex-col gap-2.5 min-h-0 overflow-hidden"
+          className="col-span-5 bg-white rounded-2xl border border-[#D8E2EC] shadow-sm p-3.5 flex flex-col gap-2.5 min-h-0 overflow-hidden"
         >
           <div className="space-y-2 shrink-0">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-lg font-semibold text-[#192321] leading-tight">
+              <h2 className="font-display text-lg font-bold text-[#0F172A] leading-tight">
                 Skip-Risk Overview
               </h2>
-              <span className="text-xs font-medium text-[#52605C]">Tap med to inspect</span>
+              <span className="text-xs font-medium text-[#475569]">Tap med to inspect</span>
             </div>
 
             <div
@@ -270,8 +270,8 @@ export function HomeDashboardView({
                     aria-pressed={active}
                     className={`min-h-[30px] inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg text-xs font-semibold min-w-0 transition-colors ${
                       active
-                        ? 'bg-[#192321] text-white'
-                        : 'bg-[#F2F0E8] text-[#3E4946] hover:bg-[#E6E3DA]'
+                        ? 'bg-[#0A2540] text-white shadow-xs'
+                        : 'bg-[#F0F4F8] text-[#334155] border border-[#D8E2EC] hover:bg-[#E2EBF4]'
                     }`}
                   >
                     <MedicationTypeAvatar
